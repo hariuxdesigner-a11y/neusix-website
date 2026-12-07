@@ -451,5 +451,8 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes comp-swap { from { opacity: 0; transform: translateY(10px); } }
 @media (prefers-reduced-motion: reduce) { .comp-swap { animation: none; } }
 
-/* Comfortable tap targets for small text links (arrow links, footer links) without moving the layout */
-main a.group, footer a { padding-block: 4px; margin-block: -4px; }
+/* Comfortable tap targets for small text links (arrow links, footer links) without moving the layout.
+   In the base layer so a link's own spacing utilities (mt-8, py-…, h-11) always win. */
+@layer base {
+  main a.group, footer a { padding-block: 4px; margin-block: -4px; }
+}
