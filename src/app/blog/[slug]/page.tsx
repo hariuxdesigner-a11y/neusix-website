@@ -13,6 +13,7 @@ import { VideoCtaCard } from "@/components/cinematic/Bands";
 import { ArrowChip, Icon, LinkArrow } from "@/components/ui/Icon";
 import { PostCard, TagPill } from "@/components/blog/PostCard";
 import { ReadingProgress, ShareLinks, TocNav } from "@/components/blog/PostChrome";
+import { AskAI } from "@/components/blog/AskAI";
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((p) => ({ slug: p.slug }));
@@ -133,6 +134,9 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
         </header>
 
         <div className="container-x mt-[clamp(28px,4vw,56px)]">
+          <div className="mb-[clamp(20px,2.5vw,32px)]">
+            <AskAI url={url} />
+          </div>
           <MediaPoster id={post.image} priority className="aspect-[16/9] rounded-[clamp(16px,2vw,28px)] sm:aspect-[21/9]" sizes="(min-width: 1280px) 1200px, 94vw" />
         </div>
 
