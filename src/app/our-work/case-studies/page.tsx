@@ -13,7 +13,7 @@ export default function CaseStudiesPage() {
     <>
       <Breadcrumbs items={[{ name: "Case Studies", path: "/our-work/case-studies" }]} />
       <JsonLd data={{ "@type": "ItemList", name: "NeuSix case studies", itemListElement: CASE_LIST.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.title, url: `${SITE_URL}/case-studies/${c.slug}` })) }} />
-      <VideoHero media="cases-hero" size="tall" eyebrow="Shipping Impact" title="AI Transformation that moves from pilots to production" primary={{ label: "Book a Free Consultation", href: "/contact-us" }} />
+      <VideoHero media="cases-hero" size="tall" eyebrow="Shipping Impact" title="AI Transformation that moves from pilots to production" primary={{ label: "Connect with us", href: "/contact-us" }} />
       <CaseStudiesBrowser />
       <VideoCtaCard />
     </>

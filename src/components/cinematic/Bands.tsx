@@ -65,9 +65,9 @@ export function StatementBand({
 /** Rounded, inset video card (Abridge "video band"): used for the consultation CTA on every page. */
 export function VideoCtaCard({
   media = "consult",
-  title = "Book a Free Consultation",
+  title = "Let’s talk about what you’re building",
   body = "In a 30-minute call, we’ll understand your goals and constraints, share a practical path to measurable impact, and outline next steps, with no obligations.",
-  primary = { label: "Book a Free Consultation", href: "/contact-us" },
+  primary = { label: "Connect with us", href: "/contact-us" },
   secondary,
   note = "Fast, practical, and tailored. We'll keep it grounded in your reality.",
 }: {

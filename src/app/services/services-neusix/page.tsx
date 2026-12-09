@@ -38,7 +38,7 @@ export default function ServicesHubPage() {
         eyebrow="Services"
         title="Services designed to ship measurable outcomes"
         text="NeuSix helps organizations modernize foundations, redesign workflows, and deploy production-grade AI built for reliability, governance, and ROI."
-        primary={{ label: "Book a Free Consultation", href: "/contact-us" }}
+        primary={{ label: "Connect with us", href: "/contact-us" }}
       />
 
       <ServiceShowcase eyebrow="Services" />

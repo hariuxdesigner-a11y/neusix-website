@@ -18,7 +18,7 @@ export default function IndustriesPage() {
           media="industries-hero"
           eyebrow="Our Work"
           title="AI transformation across industries built to survive the real world."
-          primary={{ label: "Book a Free Consultation", href: "/contact-us" }}
+          primary={{ label: "Connect with us", href: "/contact-us" }}
           secondary={{ label: "Case Studies", href: "/our-work/case-studies" }}
         />
         <IndustryExplorer items={INDUSTRIES} />

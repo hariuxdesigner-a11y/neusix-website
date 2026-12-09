@@ -93,7 +93,7 @@ export default function HomePage() {
         eyebrow="Shipping Impact"
         title="Harnessing AI to create relevance, not just competence"
         lede="We modernize systems, redesign how work gets done, and deploy production-grade AI that delivers measurable business impact."
-        primary={{ label: "Book a Free Consultation", href: "/contact-us" }}
+        primary={{ label: "Connect with us", href: "/contact-us" }}
         secondary={{ label: "Explore Services", href: "/services/services-neusix" }}
         labels={HERO_LINES.map((l) => l.label)}
         next={{ label: "See how we deliver", href: "#after-hero" }}
@@ -117,7 +117,7 @@ export default function HomePage() {
         title="Purpose-built AI transformation. Measurable outcomes"
         ctas={[
           { label: "Explore Services", href: "/services/services-neusix" },
-          { label: "Book a Free Consultation", href: "/contact-us" },
+          { label: "Connect with us", href: "/contact-us" },
         ]}
       >
         NeuSix helps organizations move beyond competence to true relevance by modernizing systems, redesigning how work gets done, and deploying production-grade AI that delivers real operational and

@@ -108,4 +108,4 @@ Usually a few, done well. A small number of initiatives tied to important outcom
 
 The organizations that win with AI will not necessarily be those with the most advanced models. They will be those that consistently connect AI to the outcomes that matter. That is a leadership task as much as a technical one.
 
-Explore our [AI Transformation services](/services/ai-transformation-page), or [book a free consultation](/contact-us) to discuss where AI can make your business measurably better.
+Explore our [AI Transformation services](/services/ai-transformation-page), or [connect with us](/contact-us) to discuss where AI can make your business measurably better.

@@ -98,4 +98,4 @@ Many organizations choose BOT for their first significant initiative. It balance
 
 There is no single best model. There is a best model for your capability, timeline and governance needs today, and it may change as you mature. Making the choice deliberately, rather than by default, protects both value and independence.
 
-To discuss which model fits your initiative, [book a free consultation](/contact-us), or read about the [three stages of enterprise AI maturity](/blog/three-stages-of-enterprise-ai-maturity).
+To discuss which model fits your initiative, [connect with us](/contact-us), or read about the [three stages of enterprise AI maturity](/blog/three-stages-of-enterprise-ai-maturity).

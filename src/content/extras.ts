@@ -38,7 +38,7 @@ const industryList = INDUSTRIES.map((i) => i.name.replace(/\s*\(.*\)$/, "")).joi
 export const FAQS: Faq[] = [
   {
     q: "How does an engagement with NeuSix start?",
-    a: "With a free 30-minute consultation. We’ll understand your goals and constraints, share a practical path to measurable impact, and outline next steps, with no obligations. From there, work follows the NeuSix Execution System: Discover, Plan, Build and Scale.",
+    a: "With a free 30-minute call. We’ll understand your goals and constraints, share a practical path to measurable impact, and outline next steps, with no obligations. From there, work follows the NeuSix Execution System: Discover, Plan, Build and Scale.",
   },
   {
     q: "Which engagement models do you offer?",

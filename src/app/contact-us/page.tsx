@@ -40,7 +40,7 @@ export default function ContactPage() {
 
     <section aria-labelledby="next-title" className="section-y">
       <div className="container-x">
-        <SectionHead id="next-title" eyebrow="What happens next" title="Book a Free Consultation" sub="Fast, practical, and tailored." />
+        <SectionHead id="next-title" eyebrow="What happens next" title="Start with a 30-minute conversation" sub="Fast, practical, and tailored." />
         <ol className="mt-[clamp(32px,4vw,56px)] grid gap-5 md:grid-cols-3">
           {CONTACT_STEPS.map((st, i) => (
             <li key={st.n} className="reveal rounded-card border border-ink/10 bg-paper p-7" style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}>

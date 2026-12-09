@@ -207,7 +207,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
             Harnessing AI to create relevance, not just competence
           </h2>
           <Button href="/contact-us" className="!bg-paper !text-ink hover:!bg-lilac-soft">
-            Book a Free Consultation
+            Connect with us
           </Button>
         </div>
       </section>

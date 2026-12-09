@@ -103,4 +103,4 @@ It depends on scope. A focused advisory phase may take weeks, building a solutio
 
 The most useful question is not "how mature are we?" but "what is the next step that will create value?" The three-stage view helps answer it.
 
-Explore our [services](/services/services-neusix) to see how NeuSix supports each stage, or [book a free consultation](/contact-us) to assess where you are today.
+Explore our [services](/services/services-neusix) to see how NeuSix supports each stage, or [connect with us](/contact-us) to assess where you are today.

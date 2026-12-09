@@ -240,7 +240,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
                 <Link href="/contact-us" className="group relative isolate block overflow-hidden rounded-card bg-ink p-6 text-paper">
                   <NArch strokeWidth={34} draw={false} className="absolute -bottom-10 -right-8 -z-10 h-[150%] text-lilac-soft/20" />
                   <span className="eyebrow text-lilac-soft">Talk to NeuSix</span>
-                  <span className="t-h4 mt-3 block">Book a Free Consultation</span>
+                  <span className="t-h4 mt-3 block">Connect with us</span>
                   <span className="mt-2 block text-[14px] leading-relaxed text-paper/80">A 30-minute call to map a practical path to measurable impact.</span>
                   <span className="mt-6 flex justify-end">
                     <ArrowChip tone="dark" />

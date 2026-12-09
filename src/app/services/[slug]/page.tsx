@@ -61,13 +61,13 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         eyebrow="Shipping Impact"
         accent={accent}
         title={s.hero}
-        primary={{ label: "Book a Free Consultation", href: "/contact-us" }}
+        primary={{ label: "Connect with us", href: "/contact-us" }}
         secondary={{ label: "All Services", href: "/services/services-neusix" }}
       />
       <StageFit s={s} />
       <ServiceIntro s={s} />
       <WhatWeDo s={s} />
-      <OutcomeShowcase items={s.outcomes} source={{ label: "Case Studies", href: "/our-work/case-studies" }} cta={{ label: "Book a Free Consultation", href: "/contact-us" }} />
+      <OutcomeShowcase items={s.outcomes} source={{ label: "Case Studies", href: "/our-work/case-studies" }} cta={{ label: "Connect with us", href: "/contact-us" }} />
       <UseCaseThemes s={s} />
       <ApproachBand
         title="How We Ship Impact From Discovery to Scale"

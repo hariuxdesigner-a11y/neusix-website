@@ -28,7 +28,7 @@ export function SiteFooter() {
             </Link>
             <p className="mt-6 max-w-[34ch] text-sm leading-relaxed text-slate">{SITE.tagline}</p>
             <Link href="/contact-us" className="mt-8 inline-flex h-11 items-center rounded-full bg-ink px-6 text-sm font-medium text-paper transition-colors hover:bg-navy">
-              Book a Free Consultation
+              Connect with us
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">

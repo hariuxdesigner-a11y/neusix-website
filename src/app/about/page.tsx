@@ -31,7 +31,7 @@ export default function AboutPage() {
         compact
         eyebrow="About NeuSix"
         title="We are a DeepTech AI transformation company helping enterprises discover, plan, build, and scale intelligent systems that deliver measurable business outcomes."
-        primary={{ label: "Book a Free Consultation", href: "/contact-us" }}
+        primary={{ label: "Connect with us", href: "/contact-us" }}
         secondary={{ label: "Case Studies", href: "/our-work/case-studies" }}
       />
 

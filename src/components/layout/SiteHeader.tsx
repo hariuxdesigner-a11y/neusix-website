@@ -39,7 +39,7 @@ const PANELS: Record<string, Panel> = {
       { label: "Industries", href: "/our-work/industries", text: "Healthcare, Retail, BFSI, Manufacturing, Aviation, Real Estate, Professional Services, Energy, Public Sector" },
       { label: "Case Studies", href: "/our-work/case-studies", text: "AI Transformation that moves from pilots to production" },
     ],
-    footer: { label: "Book a Free Consultation", href: "/contact-us" },
+    footer: { label: "Connect with us", href: "/contact-us" },
     feature: { eyebrow: `Case Study | ${featured.industry}`, title: featured.title, text: featured.impact, href: `/case-studies/${featured.slug}` },
   },
   Resources: {
@@ -59,7 +59,7 @@ const PANELS: Record<string, Panel> = {
       { label: "About NeuSix", href: "/about", text: "Our story, vision and mission, global presence and recognition" },
       { label: "Leadership", href: "/leadership", text: "The leaders, advisors and specialists who guide every engagement" },
     ],
-    footer: { label: "Book a Free Consultation", href: "/contact-us" },
+    footer: { label: "Connect with us", href: "/contact-us" },
   },
 };
 

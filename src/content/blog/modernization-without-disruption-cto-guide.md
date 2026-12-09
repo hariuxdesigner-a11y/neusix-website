@@ -108,4 +108,4 @@ Not necessarily before, but alongside. Target modernization at the systems and d
 
 Modernization without disruption is possible when you prioritize by value, change in small steps and protect the business with strong engineering practices. It is less dramatic than a rewrite, and far more likely to succeed.
 
-If you are planning a modernization program, explore our [services](/services/services-neusix) or [book a free consultation](/contact-us).
+If you are planning a modernization program, explore our [services](/services/services-neusix) or [connect with us](/contact-us).

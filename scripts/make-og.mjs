@@ -33,7 +33,7 @@ const cards = [
     key: `blog-${slug}`, media, eyebrow: "NeuSix Blog", title,
   })),
   { key: "about", media: "about-global", eyebrow: "About NeuSix", title: "A DeepTech AI transformation company delivering measurable outcomes" },
-  { key: "contact", media: "contact", eyebrow: "Contact", title: "Book a Free Consultation" },
+  { key: "contact", media: "contact", eyebrow: "Contact", title: "Connect with us" },
 ];
 const b = await chromium.launch({ executablePath: process.env.CHROME_PATH || "/usr/bin/google-chrome", args: ["--no-sandbox"] });
 const p = await b.newPage({ viewport: { width: 1200, height: 630 } });

@@ -100,4 +100,4 @@ The right model depends on your internal capability maturity, timeline urgency a
 
 The best AI partners act like an extension of your leadership team: focused on outcomes, honest about risk and committed to leaving you more capable. Use these criteria to look beyond the demo.
 
-If you are evaluating partners for an AI initiative, [book a free consultation](/contact-us) with NeuSix and put us to the test.
+If you are evaluating partners for an AI initiative, [connect with us](/contact-us) and put us to the test.

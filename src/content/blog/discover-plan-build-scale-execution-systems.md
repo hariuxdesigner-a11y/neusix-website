@@ -109,4 +109,4 @@ Sometimes. We usually run a short validation of outcomes, constraints and govern
 
 A framework is a promise. An execution system is how you keep it. If you want AI and transformation work that reaches production and keeps creating value, focus less on the diagram and more on how decisions, people and evidence move work forward.
 
-See how this approach shapes our work on the [About NeuSix](/about) page, or [book a free consultation](/contact-us).
+See how this approach shapes our work on the [About NeuSix](/about) page, or [connect with us](/contact-us).

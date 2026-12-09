@@ -133,9 +133,9 @@ export const SEO: Record<string, Seo> = {
     og: "leadership",
   },
   "/contact-us": {
-    title: "Contact NeuSix | Book a Free AI Consultation",
+    title: "Contact NeuSix | Connect With Our AI Team",
     description:
-      "Contact NeuSix to discuss AI transformation, modernization or software engineering. Book a free 30-minute consultation with our team.",
+      "Contact NeuSix to discuss AI transformation, modernization or software engineering. Start with a free 30-minute call with our team.",
     og: "contact",
   },
   "/privacy-policy": {

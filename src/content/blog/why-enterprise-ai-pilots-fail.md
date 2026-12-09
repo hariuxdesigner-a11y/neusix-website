@@ -118,4 +118,4 @@ When it does not move the outcome you agreed, or when the cost and risk of produ
 
 The organizations that get value from AI are not the ones with the most pilots. They are the ones that treat each pilot as the first release of something they intend to run. That means owners, baselines, workflow integration, production thinking and governance from the start.
 
-If you want to see what that looks like in practice, explore our [case studies](/our-work/case-studies) or our [AI Transformation services](/services/ai-transformation-page). If you have a pilot that has stalled, [book a free consultation](/contact-us) and we will help you decide whether to scale it, reshape it or stop it.
+If you want to see what that looks like in practice, explore our [case studies](/our-work/case-studies) or our [AI Transformation services](/services/ai-transformation-page). If you have a pilot that has stalled, [connect with us](/contact-us) and we will help you decide whether to scale it, reshape it or stop it.

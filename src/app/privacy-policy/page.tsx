@@ -74,7 +74,7 @@ export default function PrivacyPolicyPage() {
             <>
               <L
                 items={[
-                  "To reply to your enquiry and arrange the consultation or information you asked for.",
+                  "To reply to your enquiry and arrange the call or information you asked for.",
                   "To communicate with you about your enquiry and any resulting business discussions.",
                   "To keep the website and its forms secure and working, and to prevent spam and abuse.",
                   "To meet our legal and regulatory obligations and to establish, exercise or defend legal claims.",
