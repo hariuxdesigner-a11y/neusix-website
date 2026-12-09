@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { profileSlug } from "@/content/profiles";
 
 export type Person = { name: string; title: string; img: string; linkedin?: string };
 
@@ -38,10 +39,14 @@ function LinkedInMark({ p }: { p: Person }) {
  */
 export function PersonCard({ p, size = "md", tag, index = 0 }: { p: Person; size?: "lg" | "md"; tag?: string; index?: number }) {
   return (
-    <figure className="lead-card group w-full" style={{ ["--i" as string]: index }}>
+    <figure className="lead-card group relative w-full" style={{ ["--i" as string]: index }}>
       <div className="lead-photo tone relative aspect-[283/360] overflow-hidden rounded-[22px] bg-lilac-soft ring-1 ring-ink/[.06]">
         <Image src={p.img} alt={`${p.name}, ${p.title}`} width={283} height={360} sizes={size === "lg" ? "280px" : "220px"} className="h-full w-full object-cover" />
         <span aria-hidden className="lead-glow" />
+        <span aria-hidden className="lead-view">
+          View profile
+          <svg viewBox="0 0 24 24" className="size-3.5 fill-none stroke-current stroke-2"><path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </span>
       </div>
       <figcaption className="mt-4">
         {tag && <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-mist px-2.5 py-1 text-[11px] font-medium text-navy"><i aria-hidden className="size-1.5 rounded-full bg-orange" />{tag}</span>}
@@ -51,6 +56,8 @@ export function PersonCard({ p, size = "md", tag, index = 0 }: { p: Person; size
         </div>
         <p className="mt-1 text-[14px] leading-snug text-slate">{p.title}</p>
       </figcaption>
+      {/* Whole card opens the profile panel; the LinkedIn mark sits above this layer. */}
+      <a href={`#profile-${profileSlug(p.name)}`} className="lead-hit" aria-label={`View profile: ${p.name}, ${p.title}`} />
     </figure>
   );
 }

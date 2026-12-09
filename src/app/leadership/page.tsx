@@ -4,6 +4,7 @@ import { SectionHead, VideoCtaCard } from "@/components/cinematic/Bands";
 import { Button } from "@/components/ui/Button";
 import { PersonCard } from "@/components/leadership/PersonCard";
 import { SpecialistGrid } from "@/components/leadership/SpecialistGrid";
+import { ProfileDrawer } from "@/components/leadership/ProfileDrawer";
 import { DNA, LEADERSHIP, LEADERSHIP_ORDER, MISSION, SPECIALISTS, SPECIALIST_GROUPS, VISION } from "@/content/about";
 import { SITE_URL } from "@/content/site";
 import { Breadcrumbs, JsonLd, pageMetadata } from "@/lib/seo";
@@ -38,6 +39,8 @@ function Mosaic() {
 
 export default function LeadershipPage() {
   const people = [...leaders, ...SPECIALISTS];
+  const specialistsOrdered = SPECIALIST_GROUPS.flatMap((g) => g.names.map((n) => SPECIALISTS.find((p) => p.name === n)!));
+  const drawerPeople = [...leaders.map((p) => ({ ...p, tag: advisory(p.title) })), ...specialistsOrdered];
   return (
     <>
       <Breadcrumbs items={[{ name: "About", path: "/about" }, { name: "Leadership", path: "/leadership" }]} />
@@ -143,6 +146,8 @@ export default function LeadershipPage() {
         title="Talk to our leadership"
         body="In a 30-minute call, we’ll understand your goals and constraints, share a practical path to measurable impact, and outline next steps, with no obligations."
       />
+
+      <ProfileDrawer people={drawerPeople} />
     </>
   );
 }
