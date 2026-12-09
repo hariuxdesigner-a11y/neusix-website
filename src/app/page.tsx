@@ -105,6 +105,8 @@ export default function HomePage() {
       <ProofStrip
         stats={[
           { value: "6", label: "PhDs on our team" },
+          // PLACEHOLDER: sample ROI figure until NeuSix confirms the real average. Replace before launch.
+          { value: "250%", label: "average ROI delivered to clients" },
           { value: "98%", label: "client satisfaction" },
           { value: "160+", label: "years of combined applied research experience" },
         ]}

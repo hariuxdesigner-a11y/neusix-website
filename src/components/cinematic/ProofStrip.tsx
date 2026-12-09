@@ -18,9 +18,9 @@ export function ProofStrip({ stats }: { stats: { value: string; label: string }[
   return (
     <section aria-label="NeuSix at a glance" className="border-b border-ink/5">
       <div className="container-x section-y">
-        <dl className="stagger grid grid-cols-1 gap-8 xs:grid-cols-3">
+        <dl className={`stagger grid gap-8 ${stats.length === 4 ? "grid-cols-2 gap-y-10 lg:grid-cols-4" : "grid-cols-1 xs:grid-cols-3"}`}>
           {stats.map((s) => (
-            <div key={s.label} className="flex flex-col-reverse border-l border-ink/10 pl-5">
+            <div key={s.label} className="flex flex-col-reverse justify-end border-l border-ink/10 pl-5">
               <dt className="mt-2 text-sm text-slate">{s.label}</dt>
               <dd className="font-serif text-[clamp(2.75rem,2rem+3vw,4.5rem)] leading-none text-ink">
                 <Counter value={s.value} />
