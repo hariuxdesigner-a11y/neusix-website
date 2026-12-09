@@ -1,7 +1,3 @@
-"use client";
-
-import { useState } from "react";
-
 /* Brand marks (24×24, single colour), from the open-source LobeHub icon set. */
 const MARK = {
   chatgpt:
@@ -10,19 +6,21 @@ const MARK = {
     "M19.785 0v7.272H22.5V17.62h-2.935V24l-7.037-6.194v6.145h-1.091v-6.152L4.392 24v-6.465H1.5V7.188h2.884V0l7.053 6.494V.19h1.09v6.49L19.786 0zm-7.257 9.044v7.319l5.946 5.234V14.44l-5.946-5.397zm-1.099-.08l-5.946 5.398v7.235l5.946-5.234V8.965zm8.136 7.58h1.844V8.349H13.46l6.105 5.54v2.655zm-8.982-8.28H2.59v8.195h1.8v-2.576l6.192-5.62zM5.475 2.476v4.71h5.115l-5.115-4.71zm13.219 0l-5.115 4.71h5.115v-4.71z",
   claude:
     "M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z",
-  gemini:
-    "M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z",
+  google:
+    "M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z",
   grok:
     "M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815",
 };
 
-/* How each assistant takes a prompt from a link. Gemini has no official prefill parameter, so its
-   button also copies the prompt for the reader to paste (it is filled in where an extension supports ?q=). */
+/* How each assistant takes a prompt from a link. ChatGPT, Perplexity, Google AI Mode and Grok run it
+   straight away; Claude fills it in and waits for the reader to press Send (Claude's own choice, so a
+   link can't act on someone's account unseen), so its tooltip says so. Gemini is not offered: it has no
+   supported way to accept a prompt from a link. */
 const TOOLS = [
   { key: "chatgpt", name: "ChatGPT", url: (q: string) => `https://chatgpt.com/?hints=search&q=${q}` },
   { key: "perplexity", name: "Perplexity", url: (q: string) => `https://www.perplexity.ai/search/new?q=${q}` },
-  { key: "claude", name: "Claude", url: (q: string) => `https://claude.ai/new?q=${q}` },
-  { key: "gemini", name: "Gemini", url: (q: string) => `https://gemini.google.com/app?q=${q}`, copy: true },
+  { key: "claude", name: "Claude", hint: "Claude: press Send", url: (q: string) => `https://claude.ai/new?q=${q}` },
+  { key: "google", name: "Google AI Mode", url: (q: string) => `https://www.google.com/search?udm=50&q=${q}` },
   { key: "grok", name: "Grok", url: (q: string) => `https://grok.com/?q=${q}` },
 ] as const;
 
@@ -30,7 +28,6 @@ const TOOLS = [
 export function AskAI({ url }: { url: string }) {
   const prompt = `Summarize this article in 5 bullet points and list 3 key takeaways: ${url}`;
   const q = encodeURIComponent(prompt);
-  const [note, setNote] = useState("");
 
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-4 rounded-[20px] border border-lilac bg-lilac-soft/40 px-[clamp(18px,2.4vw,32px)] py-4">
@@ -42,15 +39,7 @@ export function AskAI({ url }: { url: string }) {
               href={t.url(q)}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Summarize this article with ${t.name} (opens in a new tab)`}
-              onClick={() => {
-                if ("copy" in t && t.copy) {
-                  navigator.clipboard?.writeText(prompt).then(
-                    () => setNote(`Prompt copied. Paste it into ${t.name} if it is not filled in.`),
-                    () => setNote(""),
-                  );
-                }
-              }}
+              aria-label={`Summarize this article with ${t.name}${"hint" in t ? ", then press Send" : ""} (opens in a new tab)`}
               className="flex size-11 items-center justify-center rounded-full border-2 border-lilac bg-paper/60 text-brand transition-[transform,background-color,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-brand hover:bg-brand hover:text-paper focus-visible:border-brand sm:size-12"
             >
               <svg viewBox="0 0 24 24" aria-hidden className="size-[22px] fill-current" fillRule="evenodd">
@@ -58,14 +47,11 @@ export function AskAI({ url }: { url: string }) {
               </svg>
             </a>
             <span aria-hidden className="pointer-events-none absolute left-1/2 top-full z-10 mt-2 -translate-x-1/2 whitespace-nowrap rounded-md bg-ink px-2 py-1 text-[12px] text-paper opacity-0 transition-opacity group-hover:opacity-100">
-              {t.name}
+              {"hint" in t ? t.hint : t.name}
             </span>
           </li>
         ))}
       </ul>
-      <p aria-live="polite" className="w-full text-[13px] text-navy empty:hidden">
-        {note}
-      </p>
     </div>
   );
 }
