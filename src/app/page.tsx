@@ -104,7 +104,7 @@ export default function HomePage() {
 
       <ProofStrip
         stats={[
-          { value: "10+", label: "engagements delivered" },
+          { value: "6", label: "PhDs on our team" },
           { value: "98%", label: "client satisfaction" },
           { value: "160+", label: "years of combined applied research experience" },
         ]}
