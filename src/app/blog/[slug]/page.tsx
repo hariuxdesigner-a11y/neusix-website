@@ -49,6 +49,10 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
   if (!post) notFound();
 
   const url = postUrl(slug);
+  // On the Vercel review preview, point the AI buttons at the preview copy of the post (neusix.com still
+  // serves the old site until launch). In production this is the canonical neusix.com address.
+  const previewHost = process.env.VERCEL === "1" ? (process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "neusix-website.vercel.app") : undefined;
+  const askUrl = previewHost ? `https://${previewHost}/blog/${slug}` : url;
   const service = SERVICES.find((s) => s.slug === TOPIC_SERVICE[post.tag]);
   const related = relatedPosts(slug, 3);
   const image = `${SITE_URL}/og/blog-${slug}.jpg`;
@@ -135,7 +139,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
 
         <div className="container-x mt-[clamp(28px,4vw,56px)]">
           <div className="mb-[clamp(20px,2.5vw,32px)]">
-            <AskAI url={url} />
+            <AskAI url={askUrl} />
           </div>
           <MediaPoster id={post.image} priority className="aspect-[16/9] rounded-[clamp(16px,2vw,28px)] sm:aspect-[21/9]" sizes="(min-width: 1280px) 1200px, 94vw" />
         </div>
