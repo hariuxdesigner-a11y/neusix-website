@@ -126,6 +126,12 @@ export const SEO: Record<string, Seo> = {
       "NeuSix is a DeepTech AI transformation company helping enterprises discover, plan, build and scale intelligent systems that deliver measurable outcomes.",
     og: "about",
   },
+  "/leadership": {
+    title: "NeuSix Leadership Team | Leaders, Advisors & Specialists",
+    description:
+      "Meet the NeuSix leadership team, advisors, architects and practice heads who guide AI transformation, engineering and delivery for enterprise clients.",
+    og: "leadership",
+  },
   "/contact-us": {
     title: "Contact NeuSix | Book a Free AI Consultation",
     description:

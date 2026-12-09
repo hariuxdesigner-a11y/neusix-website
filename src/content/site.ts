@@ -57,7 +57,13 @@ export const NAV: NavItem[] = [
       { label: "White Papers", href: "/white-papers" },
     ],
   },
-  { label: "About", href: "/about" },
+  {
+    label: "About",
+    children: [
+      { label: "About NeuSix", href: "/about" },
+      { label: "Leadership", href: "/leadership" },
+    ],
+  },
 ];
 
 export const CONTACT_LINK: NavLink = { label: "Contact", href: "/contact-us" };
@@ -66,6 +72,7 @@ export const FOOTER_COMPANY: NavLink[] = [
   { label: "Blogs", href: "/blog" },
   { label: "White Papers", href: "/white-papers" },
   { label: "About Us", href: "/about" },
+  { label: "Leadership", href: "/leadership" },
   { label: "Contact", href: "/contact-us" },
 ];
 

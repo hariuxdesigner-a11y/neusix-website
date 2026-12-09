@@ -10,27 +10,13 @@ import { LineIcon } from "@/components/motion/LineIcon";
 import { Button } from "@/components/ui/Button";
 import { ArrowChip } from "@/components/ui/Icon";
 import Link from "next/link";
-import { ABOUT_INTRO, ABOUT_STATS, AWARDS, DNA, LEADERSHIP, MISSION, PRESENCE, SCOREBOARD, SHOW_TEAM, SPECIALISTS, VISION } from "@/content/about";
+import { ABOUT_INTRO, ABOUT_STATS, AWARDS, DNA, LEADERSHIP, MISSION, PRESENCE, SCOREBOARD, SPECIALISTS, VISION } from "@/content/about";
 import { Breadcrumbs, JsonLd, pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/content/site";
 import { NArch } from "@/components/brand/NArch";
 
 // The live page has the title "About" and no description; this uses the page's own hero copy.
 export const metadata: Metadata = pageMetadata("/about");
-
-function People({ people }: { people: typeof LEADERSHIP }) {
-  return (
-    <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-      {people.map((p) => (
-        <li key={p.name}>
-          <Image src={p.img} alt={p.name} width={400} height={480} sizes="(min-width:1280px) 220px, (min-width:640px) 30vw, 45vw" className="aspect-[5/6] h-auto w-full rounded-card bg-mist object-cover" />
-          <p className="mt-3 font-medium leading-snug">{p.name}</p>
-          <p className="text-sm text-slate">{p.title}</p>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export default function AboutPage() {
   const stats = [...ABOUT_STATS, ...SCOREBOARD.filter((s) => !ABOUT_STATS.some((a) => a.value === s.value)).map((s) => ({ value: s.value, label: s.label === "Squad size" ? "Squad Size" : s.label }))];
@@ -139,14 +125,25 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
-        {SHOW_TEAM && (
-          <div className="mt-[var(--section-y)]">
-            <h2 className="t-h2">Our leadership team: positioned for impact</h2>
-            <People people={LEADERSHIP} />
-            <h2 className="t-h2 mt-16">Architects, Engineers &amp; Specialists</h2>
-            <People people={SPECIALISTS} />
+        <div className="mt-[var(--section-y)] grid items-center gap-8 rounded-card bg-mist p-[clamp(24px,3.5vw,48px)] lg:grid-cols-[minmax(0,1fr)_auto]">
+          <div>
+            <p className="eyebrow text-brand">Leadership</p>
+            <h2 className="t-h2 mt-3">Our leadership team: positioned for impact</h2>
+            <p className="mt-4 max-w-[52ch] text-body">
+              Meet the {LEADERSHIP.length} leaders and advisors, and the {SPECIALISTS.length} architects, engineers and specialists, behind every NeuSix engagement.
+            </p>
+            <div className="mt-7">
+              <Button href="/leadership">Meet our leadership</Button>
+            </div>
           </div>
-        )}
+          <ul aria-hidden className="flex -space-x-4">
+            {LEADERSHIP.slice(0, 5).map((p) => (
+              <li key={p.name} className="tone relative size-[clamp(64px,7vw,92px)] overflow-hidden rounded-full bg-lilac-soft ring-4 ring-mist">
+                <Image src={p.img} alt="" width={120} height={152} sizes="92px" className="h-full w-full object-cover object-top" />
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <StatementBand

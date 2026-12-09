@@ -90,6 +90,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             ["/our-work/case-studies", <AnimIcon key="cs" name="cases" className="size-full" />],
             ["/blog", <AnimIcon key="blog" name="blog" className="size-full" />],
             ["/white-papers", <AnimIcon key="wp" name="white-papers" className="size-full" />],
+            ["/about", <AnimIcon key="about" name="about" className="size-full" />],
+            ["/leadership", <AnimIcon key="lead" name="leadership" className="size-full" />],
           ])}
         />
         <main id="main" className="flex-1">

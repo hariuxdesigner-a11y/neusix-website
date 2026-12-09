@@ -40,9 +40,11 @@ export type AnimIconName =
   | "cases"
   | "industries"
   | "blog"
-  | "white-papers";
+  | "white-papers"
+  | "about"
+  | "leadership";
 
-const I: Record<AnimIconName, ReactNode> = {
+const I: Partial<Record<AnimIconName, ReactNode>> = {
   /* ── services ─────────────────────────────────────────────── */
   "ai-transformation": (
     <>
@@ -351,10 +353,32 @@ const I: Record<AnimIconName, ReactNode> = {
   ),
 };
 
+const EXTRA: Partial<Record<AnimIconName, ReactNode>> = {
+  about: (
+    <>
+      <circle cx="24" cy="24" r="16" />
+      <circle cx="24" cy="24" r="10" className="t" />
+      <path d="M24 21 V31" />
+      <circle cx="24" cy="16.5" r="1.8" className="o ai-blink" />
+    </>
+  ),
+  leadership: (
+    <>
+      <circle cx="24" cy="15" r="5" />
+      <path d="M14 34 a10 10 0 0 1 20 0" />
+      <circle cx="11" cy="20" r="3.6" className="t" />
+      <path d="M4 34 a7 7 0 0 1 10 -6.3" className="t" />
+      <circle cx="37" cy="20" r="3.6" className="t" />
+      <path d="M44 34 a7 7 0 0 0 -10 -6.3" className="t" />
+      <circle cx="24" cy="6.5" r="1.6" className="o ai-blink" />
+    </>
+  ),
+};
+
 export function AnimIcon({ name, className = "", style }: { name: AnimIconName; className?: string; style?: React.CSSProperties }) {
   return (
     <svg viewBox="0 0 48 48" aria-hidden focusable="false" className={`ai ai-${name} ${className}`} style={style}>
-      {I[name]}
+      {I[name] ?? EXTRA[name]}
     </svg>
   );
 }

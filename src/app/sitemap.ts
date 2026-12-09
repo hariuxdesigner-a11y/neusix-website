@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...BLOG_POSTS.map((b) => ({ p: `/blog/${b.slug}`, pr: 0.7, mod: b.date })),
     { p: "/white-papers", pr: 0.6 },
     { p: "/about", pr: 0.8 },
+    { p: "/leadership", pr: 0.7 },
     { p: "/contact-us", pr: 0.8 },
     { p: "/privacy-policy", pr: 0.3 },
     { p: "/terms-of-service", pr: 0.3 },

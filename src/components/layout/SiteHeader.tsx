@@ -52,6 +52,15 @@ const PANELS: Record<string, Panel> = {
     footer: { label: "All Resources", href: "/resources" },
     feature: { eyebrow: `Latest article | ${tagLabel(FEATURED_POST.tag)}`, title: FEATURED_POST.title, text: FEATURED_POST.readTime, href: `/blog/${FEATURED_POST.slug}` },
   },
+  About: {
+    title: "About NeuSix",
+    subtitle: "A DeepTech AI transformation company that creates relevance, not just competence.",
+    items: [
+      { label: "About NeuSix", href: "/about", text: "Our story, vision and mission, global presence and recognition" },
+      { label: "Leadership", href: "/leadership", text: "The leaders, advisors and specialists who guide every engagement" },
+    ],
+    footer: { label: "Book a Free Consultation", href: "/contact-us" },
+  },
 };
 
 function Logo({ light }: { light: boolean }) {

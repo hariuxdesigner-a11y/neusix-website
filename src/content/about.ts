@@ -68,3 +68,20 @@ export const SPECIALISTS = [
   { name: "Sekhar Bhetalam", title: "Head of Mobile Practice", img: "/assets/sekhar-bhetalam02.png" },
   { name: "Devakumaran Kailasapathy", title: "Engineering Head", img: "/assets/devakumaran-kailasapathy02.png" },
 ];
+
+/* Leadership page (/leadership): the same people, ordered by role, with specialist groups for the filter. */
+export const LEADERSHIP_ORDER = [
+  "Narendra Kamaraju",
+  "Dr. Balarama Krishnan Tanjore",
+  "Lalitha Karumuru",
+  "Venkatasubramanian Srinivasan",
+  "Harsh Patel",
+  "Sanjeev Subhedar",
+  "Sushil Pillari",
+];
+export const SPECIALIST_GROUPS = [
+  { key: "sales", label: "Sales", names: ["Santosh Kumar Lamba", "Surendra Lakshminarayana"] },
+  { key: "architecture", label: "Architecture", names: ["Ajay Kumar Kota", "Chandrababu N. Rayavaram", "Thawpeek Abbasali", "Joseph Vithayathil"] },
+  { key: "delivery", label: "Delivery & Engineering", names: ["Divya Chengalvarayan", "Devakumaran Kailasapathy"] },
+  { key: "design", label: "Design & Mobile", names: ["Naresh Bingi", "Sekhar Bhetalam"] },
+] as const;
