@@ -69,6 +69,9 @@ export const SPECIALISTS = [
   { name: "Devakumaran Kailasapathy", title: "Engineering Head", img: "/assets/devakumaran-kailasapathy02.png" },
 ];
 
+/* LinkedIn: add `linkedin: "https://www.linkedin.com/in/..."` to any entry above and the icon on its
+   Leadership page card becomes a link (it is shown, but not clickable, until then). */
+
 /* Leadership page (/leadership): the same people, ordered by role, with specialist groups for the filter. */
 export const LEADERSHIP_ORDER = [
   "Narendra Kamaraju",
