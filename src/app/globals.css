@@ -362,33 +362,8 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes ind-fade { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
 @media (prefers-reduced-motion: reduce) { .ind-progress { animation: none; transform: scaleX(0) } .ind-fade { animation: none } }
 
-/* ── Home hero (light single-hue banner + instruments) ───────────────────── */
+/* ── Home hero ───────────────────────────────────────────────────────────── */
 .home-hero-scan, .media-scan { background: repeating-linear-gradient(0deg, rgba(252,252,253,.09) 0 1px, transparent 1px 3px); mix-blend-mode: screen; }
-.hi-track { left: 64%; top: calc(var(--header-h) + 34px); width: 24%; height: clamp(90px, 14svh, 150px); animation: hi-drift 9s ease-in-out infinite; }
-.hi-dial { left: 2.5%; bottom: 3%; width: clamp(140px, 14vw, 210px); height: auto; aspect-ratio: 1; }
-.hi-chart { right: 2.5%; bottom: 3.5%; width: clamp(200px, 17vw, 260px); height: clamp(110px, 9vw, 140px); }
-@media (max-width: 1023px) {
-  .hi-dial, .hi-chart { display: none; }
-  .hi-track { left: 56%; width: 36%; height: clamp(56px, 9svh, 90px); top: calc(var(--header-h) + 30px); }
-}
-@media (max-height: 640px) and (max-width: 1023px) { .hi-track { display: none; } }
-.hi-tag { animation: hi-tag .5s cubic-bezier(.2,.7,.2,1) both; }
-@keyframes hi-tag { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0 0 0 0) } }
-.hi-ping { animation: hero-six-ping 1.8s cubic-bezier(.2,.6,.3,1) infinite; }
-@keyframes hero-six-ping { from { transform: scale(1); opacity: .9 } to { transform: scale(3.4); opacity: 0 } }
-@keyframes hi-drift { 0%,100% { transform: translate(0,0) } 33% { transform: translate(-14px,8px) } 66% { transform: translate(10px,-6px) } }
-.hi-needle { transition: transform .9s cubic-bezier(.5,0,.2,1.2); }
-.hi-arc { transition: transform .9s cubic-bezier(.5,0,.2,1); }
-.hi-num { font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; fill: currentColor; fill-opacity: .55; transition: fill-opacity .4s; }
-.hi-num.on { fill-opacity: 1; }
-.hi-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: hi-line 5.2s cubic-bezier(.5,0,.3,1) infinite; }
-.hi-line-b { animation-delay: .5s; }
-@keyframes hi-line { 0% { stroke-dashoffset: 1 } 55%,85% { stroke-dashoffset: 0 } 100% { stroke-dashoffset: 0; opacity: 0 } }
-@media (prefers-reduced-motion: reduce) {
-  .hi-track, .hi-tag, .hi-ping, .hi-line { animation: none; }
-  .hi-line { stroke-dashoffset: 0; }
-  .hi-ping { display: none; }
-}
 
 /* ── Site-wide media tone: photos match the light lilac footage grade ────── */
 .tone { isolation: isolate; }

@@ -1,62 +1,86 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { VideoBackground } from "@/components/media/VideoBackground";
-import type { MediaId } from "@/content/media";
-import { HeroInstruments } from "./HeroInstruments";
 
 /**
- * Home banner background: one clip per NeuSix service line, dissolving from one to the next in
- * step with the six-service instruments (tag, dial, tracking box). One timer drives both, so the
- * footage changes exactly when the tag moves to the next service.
- * Only the current and next clip are mounted (light on data); only the current one plays.
- * Reduced motion: first clip only, no cycling.
+ * Home banner background: NeuSix's own hero film (seven capability scenes, 35 s loop).
+ * - Landscape screens get the 1920×1080 cut; portrait screens (phones, tablets held upright) get
+ *   the 720×1280 cut, whose artwork sits in the lower half under the headline.
+ * - The poster for the right orientation paints first (no script needed), then the video fades in
+ *   once it can play. It switches cut if the screen is rotated, and pauses when scrolled away or
+ *   the tab is hidden.
+ * - Reduced motion or Save-Data: poster only.
  */
-export const HERO_STEP = 2600; // ms per banner line
+const CUTS = {
+  wide: { video: "/media/hero-v3.mp4", poster: "/media/hero-v3.jpg" },
+  tall: { video: "/media/hero-v3-m.mp4", poster: "/media/hero-v3-m.jpg" },
+} as const;
+const PORTRAIT = "(max-aspect-ratio: 1/1)";
 
-export function HeroStage({ media, labels }: { media: MediaId[]; labels: string[] }) {
-  const [i, setI] = useState(0);
-  const [mounted, setMounted] = useState<Set<number>>(() => new Set([0]));
+export function HeroStage() {
   const root = useRef<HTMLDivElement>(null);
-  const n = media.length;
+  const vid = useRef<HTMLVideoElement>(null);
+  const [cut, setCut] = useState<keyof typeof CUTS | null>(null);
+  const [ready, setReady] = useState(false);
 
-  // preload the second clip only once the page has settled (keeps the first paint light)
+  // pick the cut for this screen (and follow rotation)
   useEffect(() => {
-    const t = setTimeout(() => setMounted((m) => new Set([...m, 1])), 1800);
-    return () => clearTimeout(t);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (reduce || saveData) return;
+    const mq = window.matchMedia(PORTRAIT);
+    const pick = () => {
+      setReady(false);
+      setCut(mq.matches ? "tall" : "wide");
+    };
+    pick();
+    mq.addEventListener("change", pick);
+    return () => mq.removeEventListener("change", pick);
   }, []);
 
+  // play only while on screen and the tab is visible
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let visible = true;
-    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
-    if (root.current) io.observe(root.current);
-    const id = setInterval(() => {
-      if (!visible || document.hidden) return;
-      setI((cur) => {
-        const next = (cur + 1) % n;
-        setMounted((m) => (m.has(next) && m.has((next + 1) % n) ? m : new Set([...m, next, (next + 1) % n])));
-        return next;
-      });
-    }, HERO_STEP);
-    return () => {
-      clearInterval(id);
-      io.disconnect();
+    const v = vid.current;
+    if (!v || !cut) return;
+    let onScreen = true;
+    const sync = () => {
+      if (onScreen && !document.hidden) v.play().catch(() => {});
+      else v.pause();
     };
-  }, [n]);
+    const io = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+      sync();
+    });
+    if (root.current) io.observe(root.current);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [cut]);
 
   return (
-    <>
-      <div ref={root} aria-hidden className="absolute inset-0 -z-10">
-        {media.map((id, k) =>
-          mounted.has(k) ? (
-            <div key={id} className={`absolute inset-0 transition-opacity duration-[1200ms] ease-in-out ${k === i ? "opacity-100" : "opacity-0"}`}>
-              <VideoBackground id={id} overlay="none" grade="light" priority={k === 0} playOnMobile active={k === i || k === (i + n - 1) % n} />
-            </div>
-          ) : null,
-        )}
-      </div>
-      <HeroInstruments labels={labels} index={i} />
-    </>
+    <div ref={root} aria-hidden className="absolute inset-0 -z-10 overflow-hidden bg-lilac-soft">
+      <picture>
+        <source media={PORTRAIT} srcSet={CUTS.tall.poster} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={CUTS.wide.poster} alt="" fetchPriority="high" decoding="async" className="absolute inset-0 size-full object-cover" />
+      </picture>
+      {cut && (
+        <video
+          ref={vid}
+          key={cut}
+          src={CUTS[cut].video}
+          poster={CUTS[cut].poster}
+          muted
+          loop
+          playsInline
+          autoPlay
+          preload="auto"
+          onCanPlay={() => setReady(true)}
+          className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}
+        />
+      )}
+    </div>
   );
 }

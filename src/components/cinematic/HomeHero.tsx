@@ -1,43 +1,37 @@
 import { Button } from "@/components/ui/Button";
 import { WordRise } from "@/components/motion/WordRise";
-import type { MediaId } from "@/content/media";
 import { HeroStage } from "./HeroStage";
 
 type Cta = { label: string; href: string };
 
 /**
- * Home banner: a rounded, inset frame of footage graded to one light NeuSix lilac, fine scan
- * lines, a centred dark headline and thin "instrument" overlays (dial, tracking box, signal chart)
- * that follow the capability lines the home page passes in. Light page top, so the header uses its dark style here.
+ * Home banner: NeuSix's hero film behind a centred dark headline (desktop and portrait cuts, see
+ * HeroStage). Light page top, so the header uses its dark style here.
  */
 export function HomeHero({
-  media,
   eyebrow,
   title,
   lede,
   primary,
   secondary,
-  labels,
   next,
 }: {
-  media: MediaId[];
   eyebrow: string;
   title: string;
   lede: string;
   primary: Cta;
   secondary: Cta;
-  labels: string[];
   next: Cta;
 }) {
   return (
     <section aria-labelledby="page-title" data-light-top="glass" className="section-hero">
       <div className="home-hero relative isolate flex min-h-[600px] flex-col overflow-hidden bg-lilac-soft [height:100svh]">
         {/* scan lines + soft light behind the copy */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-[6] bg-[radial-gradient(58%_52%_at_50%_52%,rgba(252,252,253,.82),rgba(252,252,253,.45)_55%,rgba(252,252,253,.12)_85%)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-[6] bg-[radial-gradient(56%_50%_at_50%_52%,rgba(252,252,253,.74),rgba(252,252,253,.36)_55%,rgba(252,252,253,.06)_85%)]" />
         {/* light veil under the floating header and over the bottom prompt */}
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-[4] h-[150px] bg-gradient-to-b from-paper/85 via-paper/45 to-transparent" />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-[4] h-[120px] bg-gradient-to-t from-paper/70 to-transparent" />
-        <HeroStage media={media} labels={labels} />
+        <HeroStage />
 
         <div className="container-x relative flex flex-1 flex-col items-center justify-center pb-[clamp(72px,9vh,110px)] pt-[calc(var(--header-h)+24px)] text-center">
           <p className="eyebrow rise flex items-center gap-3 text-navy">
