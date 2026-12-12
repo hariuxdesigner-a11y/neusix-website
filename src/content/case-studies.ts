@@ -25,7 +25,7 @@ export type CaseStudy = {
 };
 
 export const FILTER_GROUPS = {
-  industry: ["Healthcare", "Legal", "Retail", "Airlines", "Manufacturing", "BFSI", "Logistics"],
+  industry: ["Healthcare", "Audit", "Retail", "Airlines", "Manufacturing", "BFSI", "Logistics"],
   services: [
     "AI Transformation",
     "Modernization",
@@ -54,7 +54,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     tags: ["AI Transformation", "Decision Intelligence", "Workflow Automation", "CRM Enablement", "Growth & Retention"],
     filters: { industry: "Healthcare", services: ["AI Transformation", "Decision Intelligence", "Automation"], themes: ["Personalization"] },
     card: [
-      { value: "2.8x", label: "ROAS achieved", trend: "up" },
+      { value: "4.5%", label: "ROAS achieved", trend: "up" },
       { value: "28%", label: "Conversion increase", trend: "up" },
       { value: "22%", label: "CAC reduction", trend: "down" },
     ],
@@ -72,7 +72,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         "Lifetime intelligence (repeat, LTV, churn risk) with automated reactivation",
       ],
     },
-    outcomeHighlights: ["36% consult booking conversion rate achieved", "-22% CAC reduction", "2.8x ROAS uplift", "+15 locations deployed"],
+    outcomeHighlights: ["36% consult booking conversion rate achieved", "-22% CAC reduction", "4.5% ROAS uplift", "+15 locations deployed"],
     context: {
       intro: "The client operates a network of hospitals and specialty clinics across multiple locations. Patient acquisition and conversion happen through a blend of:",
       points: ["Paid + organic campaigns", "Web forms and inbound calls", "WhatsApp/chat conversations", "Contact center / front-desk follow-ups", "CRM logging and appointment scheduling"],
@@ -167,7 +167,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       ],
     },
     outcomes: [
-      { title: "Performance Outcomes (representative)", items: ["36% consult booking conversion rate achieved", "-22% reduction in CAC", "2.8× ROAS uplift"] },
+      { title: "Performance Outcomes (representative)", items: ["36% consult booking conversion rate achieved", "-22% reduction in CAC", "4.5% ROAS uplift"] },
       // NOTE: as published on the live page (reads like manufacturing copy); flagged in docs/CONTENT-NOTES.md
       { title: "Operational Outcomes", items: ["Reduced variance across shifts and operators", "Faster detection of issues and reduced rework", "Higher predictability in production flow and quality handling"] },
       {
@@ -192,12 +192,12 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "legal",
-    industry: "Legal",
+    industry: "Audit",
     title: "Enterprise LLM Layer for Legal Research & Discovery",
     impact: "Faster discovery cycles, consistent synthesis, audit-ready outputs",
     tags: ["AI Transformation", "LLM", "Semantic Retrieval", "Knowledge Assist", "Governance"],
-    filters: { industry: "Legal", services: ["AI Transformation", "LLM Layer"], themes: ["Governance"] },
-    card: [{ label: "Search across 1,254 documents and 4.2M pages" }, { label: "Evidence summaries with 98% confidence (internal scoring)" }],
+    filters: { industry: "Audit", services: ["AI Transformation", "LLM Layer"], themes: ["Governance"] },
+    card: [{ value: "87%", label: "productivity improvement", trend: "up" }, { label: "Search across 1,254 documents and 4.2M pages" }, { label: "Evidence summaries with 98% confidence (internal scoring)" }],
     executive: {
       paragraphs: [
         "NeuSix partnered with a legal organization handling complex, document-heavy matters to deliver an Enterprise LLM Layer that transforms legal research and discovery from keyword-only workflows into governed, evidence-linked intelligence.",
@@ -415,7 +415,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     impact: "More relevant shopping, better execution, stronger conversion readiness, with measurable transparency",
     tags: ["AI Transformation", "Personalization", "Computer Vision", "Retail Intelligence", "Omnichannel"],
     filters: { industry: "Retail", services: ["AI Transformation", "Computer Vision"], themes: ["Personalization", "Vision"] },
-    card: [{ label: "Real‑time analytics for campaign and store execution" }, { label: "Personalized recommendations with 85–96% match (model scoring)" }],
+    card: [{ value: "85–96%", label: "personalized recommendation match (model scoring)", trend: "up" }, { label: "Real‑time analytics for campaign and store execution" }],
     executive: {
       paragraphs: [
         "NeuSix partnered with a travel retail organization operating at large scale to modernize retail execution using an AI layer combining **personalization**, **computer vision**, and **inventory intelligence**.",

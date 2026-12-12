@@ -414,7 +414,7 @@ export function LibraryCloud({
         <p className="max-w-[320px] text-[18px] font-semibold leading-snug text-ink">
           {info
             ? info.blurb
-            : "reusable services across 12 capability areas, from document AI to digital twins and edge devices."}
+            : "Reusable services across 12 capability areas, from document AI to digital twins and edge devices."}
         </p>
         {info ? (
           <button

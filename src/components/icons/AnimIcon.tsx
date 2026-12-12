@@ -36,6 +36,7 @@ export type AnimIconName =
   | "quantum"
   | "blockchain"
   | "iot"
+  | "digital-twin"
   // navigation
   | "cases"
   | "industries"
@@ -354,6 +355,16 @@ const I: Partial<Record<AnimIconName, ReactNode>> = {
 };
 
 const EXTRA: Partial<Record<AnimIconName, ReactNode>> = {
+  "digital-twin": (
+    <>
+      {/* physical asset (solid) mirrored by its live model (dashed), linked by a data pulse */}
+      <path d="M6 20 L13 16 L20 20 V30 L13 34 L6 30 Z M6 20 L13 24 L20 20 M13 24 V34" />
+      <path d="M28 20 L35 16 L42 20 V30 L35 34 L28 30 Z M28 20 L35 24 L42 20 M35 24 V34" className="t" strokeDasharray="2.5 2.5" />
+      <path d="M20 25 H28" className="ai-link" />
+      <circle cx="35" cy="12" r="1.6" className="o ai-blinkdot" />
+      <path d="M6 40 H42" className="t" />
+    </>
+  ),
   about: (
     <>
       <circle cx="24" cy="24" r="16" />

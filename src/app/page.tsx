@@ -17,16 +17,6 @@ export const metadata: Metadata = pageMetadata("/");
 /** Home banner only: the capability lines the banner cycles through, each with its own footage. */
 const COMPETENCIES: Competency[] = [
   {
-    label: "Extended Reality",
-    code: "XR",
-    media: "comp-xr",
-    icon: "xr",
-    title: "See the work before it exists.",
-    body: "We build AR, VR and mixed-reality tools for training, remote assistance and design review, so teams can rehearse, inspect and decide inside a faithful model of the real thing.",
-    uses: ["Immersive training", "Remote expert assistance", "Spatial design review"],
-    area: "AR / VR / XR / MR",
-  },
-  {
     label: "Enterprise Automation",
     code: "AUT",
     media: "comp-automation",
@@ -45,6 +35,26 @@ const COMPETENCIES: Competency[] = [
     body: "From perception to motion planning, we build the software that lets robots, drones and autonomous equipment work alongside people on the floor and in the field.",
     uses: ["Pick and inspect", "Autonomous navigation", "Teleoperation"],
     area: "Physical AI",
+  },
+  {
+    label: "Digital Twins",
+    code: "DTW",
+    media: "hero-digital-twins",
+    icon: "digital-twin",
+    title: "Test it on the model, not the plant.",
+    body: "We build live digital models of assets, sites and processes, fed by real sensor and operational data, so teams can monitor performance, simulate changes and try what-if decisions before touching the real thing.",
+    uses: ["Asset monitoring", "Process simulation", "What-if planning"],
+    area: "Digital Twins",
+  },
+  {
+    label: "Extended Reality",
+    code: "XR",
+    media: "comp-xr",
+    icon: "xr",
+    title: "See the work before it exists.",
+    body: "We build AR, VR and mixed-reality tools for training, remote assistance and design review, so teams can rehearse, inspect and decide inside a faithful model of the real thing.",
+    uses: ["Immersive training", "Remote expert assistance", "Spatial design review"],
+    area: "AR / VR / XR / MR",
   },
   {
     label: "Quantum Computing",
