@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/content/site";
+import { SHOW_LEADERSHIP, SITE_URL } from "@/content/site";
 import { SERVICES } from "@/content/services";
 import { CASE_STUDIES } from "@/content/case-studies";
 import { BLOG_POSTS } from "@/content/resources";
@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...BLOG_POSTS.map((b) => ({ p: `/blog/${b.slug}`, pr: 0.7, mod: b.date })),
     { p: "/white-papers", pr: 0.6 },
     { p: "/about", pr: 0.8 },
-    { p: "/leadership", pr: 0.7 },
+    ...(SHOW_LEADERSHIP ? [{ p: "/leadership", pr: 0.7 }] : []),
     { p: "/contact-us", pr: 0.8 },
     { p: "/privacy-policy", pr: 0.3 },
     { p: "/terms-of-service", pr: 0.3 },

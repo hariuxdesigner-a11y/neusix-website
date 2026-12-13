@@ -6,10 +6,13 @@ import { PersonCard } from "@/components/leadership/PersonCard";
 import { SpecialistGrid } from "@/components/leadership/SpecialistGrid";
 import { ProfileDrawer } from "@/components/leadership/ProfileDrawer";
 import { DNA, LEADERSHIP, LEADERSHIP_ORDER, MISSION, SPECIALISTS, SPECIALIST_GROUPS, VISION } from "@/content/about";
-import { SITE_URL } from "@/content/site";
+import { SHOW_LEADERSHIP, SITE_URL } from "@/content/site";
 import { Breadcrumbs, JsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata("/leadership");
+// Hidden from navigation and search until real profiles arrive (see SHOW_LEADERSHIP in content/site.ts).
+export const metadata: Metadata = SHOW_LEADERSHIP
+  ? pageMetadata("/leadership")
+  : { ...pageMetadata("/leadership"), robots: { index: false, follow: false } };
 
 const leaders = LEADERSHIP_ORDER.map((n) => LEADERSHIP.find((p) => p.name === n)!);
 const advisory = (title: string) => (/advisory board/i.test(title) ? "Advisory Board" : undefined);

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { CONTACT_LINK, NAV, SERVICE_LINKS, type NavLink } from "@/content/site";
+import { CONTACT_LINK, NAV, SERVICE_LINKS, SHOW_LEADERSHIP, type NavLink } from "@/content/site";
 import { ACCENT_HEX, SERVICES } from "@/content/services";
 import { getCaseStudy } from "@/content/case-studies";
 import { FEATURED_POST, tagLabel } from "@/content/resources";
@@ -57,7 +57,7 @@ const PANELS: Record<string, Panel> = {
     subtitle: "A DeepTech AI transformation company that creates relevance, not just competence.",
     items: [
       { label: "About NeuSix", href: "/about", text: "Our story, vision and mission, global presence and recognition" },
-      { label: "Leadership", href: "/leadership", text: "The leaders, advisors and specialists who guide every engagement" },
+      ...(SHOW_LEADERSHIP ? [{ label: "Leadership", href: "/leadership", text: "The leaders, advisors and specialists who guide every engagement" }] : []),
     ],
     footer: { label: "Connect with us", href: "/contact-us" },
   },

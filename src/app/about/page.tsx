@@ -12,7 +12,7 @@ import { ArrowChip } from "@/components/ui/Icon";
 import Link from "next/link";
 import { ABOUT_INTRO, ABOUT_STATS, AWARDS, DNA, LEADERSHIP, MISSION, PRESENCE, SCOREBOARD, SPECIALISTS, VISION } from "@/content/about";
 import { Breadcrumbs, JsonLd, pageMetadata } from "@/lib/seo";
-import { SITE_URL } from "@/content/site";
+import { SHOW_LEADERSHIP, SITE_URL } from "@/content/site";
 import { NArch } from "@/components/brand/NArch";
 
 // The live page has the title "About" and no description; this uses the page's own hero copy.
@@ -125,6 +125,7 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
+        {SHOW_LEADERSHIP && (
         <div className="mt-[var(--section-y)] grid items-center gap-8 rounded-card bg-mist p-[clamp(24px,3.5vw,48px)] lg:grid-cols-[minmax(0,1fr)_auto]">
           <div>
             <p className="eyebrow text-brand">Leadership</p>
@@ -144,6 +145,7 @@ export default function AboutPage() {
             ))}
           </ul>
         </div>
+        )}
       </section>
 
       <StatementBand

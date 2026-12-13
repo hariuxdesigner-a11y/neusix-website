@@ -21,6 +21,10 @@ export const SITE = {
   },
 };
 
+/** Leadership page (/leadership) is hidden until the team's real profile details arrive.
+ *  Set to true to put it back in the header, footer, About page and sitemap, and let search engines index it. */
+export const SHOW_LEADERSHIP = false;
+
 export const SOCIAL = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/neusix/", icon: "/assets/linkedin-01.svg" },
   { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61589978183199", icon: "/assets/div-1.svg" },
@@ -57,13 +61,15 @@ export const NAV: NavItem[] = [
       { label: "White Papers", href: "/white-papers" },
     ],
   },
-  {
-    label: "About",
-    children: [
-      { label: "About NeuSix", href: "/about" },
-      { label: "Leadership", href: "/leadership" },
-    ],
-  },
+  SHOW_LEADERSHIP
+    ? {
+        label: "About",
+        children: [
+          { label: "About NeuSix", href: "/about" },
+          { label: "Leadership", href: "/leadership" },
+        ],
+      }
+    : { label: "About", href: "/about" },
 ];
 
 export const CONTACT_LINK: NavLink = { label: "Contact", href: "/contact-us" };
@@ -72,7 +78,7 @@ export const FOOTER_COMPANY: NavLink[] = [
   { label: "Blogs", href: "/blog" },
   { label: "White Papers", href: "/white-papers" },
   { label: "About Us", href: "/about" },
-  { label: "Leadership", href: "/leadership" },
+  ...(SHOW_LEADERSHIP ? [{ label: "Leadership", href: "/leadership" }] : []),
   { label: "Contact", href: "/contact-us" },
 ];
 
