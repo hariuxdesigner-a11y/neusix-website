@@ -31,7 +31,7 @@ export type Media = {
 import { MEDIA_CREDITS } from "./media-credits";
 
 const INK = "#313168";
-const LILAC = "#6d6eb5";
+const LILAC = "#af68ba"; // orchid stand-in tint (matches the footage grade)
 
 export const MEDIA: Record<MediaId, Media> = {
   "home-hero": { concept: "Home banner, Enterprise AI: dense neural network of light strands", tint: LILAC },

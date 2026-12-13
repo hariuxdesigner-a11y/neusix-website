@@ -161,8 +161,8 @@ export function LibraryCloud({
         ctx.clearRect(0, 0, w, h);
         // soft core
         const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * 0.48);
-        g.addColorStop(0, "rgba(109,110,181,.22)");
-        g.addColorStop(1, "rgba(109,110,181,.10)");
+        g.addColorStop(0, "rgba(175,104,186,.22)");
+        g.addColorStop(1, "rgba(175,104,186,.10)");
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(cx, cy, r * 0.42, 0, Math.PI * 2);

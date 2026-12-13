@@ -60,7 +60,7 @@ export function HeroStage() {
   }, [cut]);
 
   return (
-    <div ref={root} aria-hidden className="absolute inset-0 -z-10 overflow-hidden bg-lilac-soft">
+    <div ref={root} aria-hidden className="absolute inset-0 -z-10 overflow-hidden bg-mist">
       <picture>
         <source media={PORTRAIT} srcSet={CUTS.tall.poster} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -81,6 +81,8 @@ export function HeroStage() {
           className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}
         />
       )}
+      {/* orchid tint from the NeuSix card gradient, laid over the film's own lilac */}
+      <div className="pointer-events-none absolute inset-0 bg-orchid opacity-[.34] mix-blend-color" />
     </div>
   );
 }

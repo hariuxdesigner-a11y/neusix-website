@@ -26,7 +26,7 @@ function StandIn({ tint }: { tint: string }) {
       <div
         className="absolute inset-0 opacity-[.18]"
         style={{
-          backgroundImage: "linear-gradient(rgba(217,218,242,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(217,218,242,.35) 1px, transparent 1px)",
+          backgroundImage: "linear-gradient(rgba(240,215,244,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(240,215,244,.35) 1px, transparent 1px)",
           backgroundSize: "clamp(40px,5vw,72px) clamp(40px,5vw,72px)",
           maskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
         }}
@@ -176,23 +176,23 @@ export function VideoBackground({
       {grade === "duotone" && (
         <>
           {/* one settled hue: greyscale footage recoloured to NeuSix indigo, then deepened */}
-          <div className="absolute inset-0 mix-blend-color" style={{ background: "#6d6eb5" }} />
-          <div className="absolute inset-0 mix-blend-multiply" style={{ background: "#9fa0cf" }} />
+          <div className="absolute inset-0 mix-blend-color" style={{ background: "#a772b0" }} />
+          <div className="absolute inset-0 mix-blend-multiply" style={{ background: "#c6a3cb" }} />
         </>
       )}
       {grade === "rich" && (
         <>
           {/* same lilac hue as the banners, deeper shadows and crisper detail */}
-          <div className="absolute inset-0 mix-blend-screen" style={{ background: "#5a5cab" }} />
-          <div className="absolute inset-0 mix-blend-multiply" style={{ background: "#dedef4" }} />
+          <div className="absolute inset-0 mix-blend-screen" style={{ background: "#9c60a5" }} />
+          <div className="absolute inset-0 mix-blend-multiply" style={{ background: "#f0e0f2" }} />
           <div className="media-scan absolute inset-0" />
         </>
       )}
       {grade === "light" && (
         <>
           {/* light single-hue grade: shadows lift to NeuSix lilac, highlights stay near-white */}
-          <div className="absolute inset-0 mix-blend-screen" style={{ background: "#8b8dcf" }} />
-          <div className="absolute inset-0 mix-blend-multiply" style={{ background: "#e9e9f8" }} />
+          <div className="absolute inset-0 mix-blend-screen" style={{ background: "#c290ca" }} />
+          <div className="absolute inset-0 mix-blend-multiply" style={{ background: "#f5eaf7" }} />
           <div className="media-scan absolute inset-0" />
         </>
       )}

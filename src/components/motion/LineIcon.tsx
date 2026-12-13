@@ -58,7 +58,7 @@ export function LineIcon({
       const stroked = /stroke="(?!none)[^"]+"/.test(attrs) && !/stroke-dasharray/.test(attrs); // dashed lines fade in instead
       // light/dark "knock-out" fills keep their colour in mono mode
       const darkKnock = /fill="(#0f0f1f|#1e1f41|#222344|#000|#000000|black)"/i.test(attrs);
-      const lightKnock = !stroked && /fill="(#f{3,6}|#fcfcfd|#f1f1f9|white)"/i.test(attrs);
+      const lightKnock = !stroked && /fill="(#f{3,6}|#fcfcfd|#f1f1f9|#f8f0fa|white)"/i.test(attrs);
       const dashed = /stroke="(?!none)[^"]+"/.test(attrs) && /stroke-dasharray/.test(attrs);
       const extra = stroked ? ` pathLength="1" data-d="s"${darkKnock ? ` data-k="dark"` : ""}` : dashed ? ` data-d="f" data-dash=""` : darkKnock ? ` data-d="f" data-k="dark"` : lightKnock ? ` data-d="f" data-k="light"` : ` data-d="f"`;
       return `<${t}${attrs}${extra} style="--k:${i}"${close}>`;

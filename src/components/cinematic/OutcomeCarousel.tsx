@@ -60,7 +60,7 @@ export function OutcomeCarousel({
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-[12%] top-[8%] h-[52%] rounded-2xl opacity-60"
-          style={{ backgroundImage: "repeating-linear-gradient(90deg, rgba(109,110,181,.22) 0 1px, transparent 1px 7px)" }}
+          style={{ backgroundImage: "repeating-linear-gradient(90deg, rgba(175,104,186,.22) 0 1px, transparent 1px 7px)" }}
         />
         <div key={i} className="relative mx-auto mt-2 size-[clamp(180px,22vw,260px)] animate-[megaIn_.5s_ease-out]">
           <LottieOnView src={o.lottie} speed={1.8} className="size-full" />
