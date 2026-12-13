@@ -159,7 +159,7 @@ export function ImpactCases({ exclude }: { exclude?: string }) {
           <div className="stagger max-w-[820px]">
             <p className="eyebrow text-brand">Our Impact</p>
             <h2 id="impact-title" className="t-h2 mt-3 !text-[clamp(1.9rem,1.3rem+2.4vw,3.25rem)] !leading-[1.08]">
-              Shipped across <Counter value={String(new Set(CASE_STUDIES.map((c) => c.filters.industry)).size)} /> industries
+              Shipped across <Counter value="10" /> industries
               <span className="block text-ink/60">from pilots to production</span>
             </h2>
           </div>
