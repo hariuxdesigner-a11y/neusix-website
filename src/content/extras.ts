@@ -23,6 +23,10 @@ export const CLIENTS: Client[] = [
   { name: "Glosel", logo: "/clients/glosel.png", ratio: 1.21 },
   { name: "Pathscript", logo: "/clients/path-script.png", ratio: 4.26 },
   { name: "Isaac Luxe", logo: "/clients/isaac-luxe.png", ratio: 5.07, boost: 1.25 },
+  { name: "NuCalm", logo: "/clients/nucalm.png", ratio: 4.96 },
+  { name: "Steril-Gene Life Sciences", logo: "/clients/steril-gene.png", ratio: 1.59 },
+  { name: "EPIC Hospital", logo: "/clients/epic-hospital.png", ratio: 1.96 },
+  { name: "Trinetix", logo: "/clients/trinetix.png", ratio: 4.08 },
 ];
 
 export const CLIENTS_SECTION = {
