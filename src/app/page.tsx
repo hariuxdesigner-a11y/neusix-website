@@ -140,8 +140,8 @@ export default function HomePage() {
 
       <ServiceLibrary />
 
-      <section id="capabilities" aria-labelledby="competencies-title" className="section-y scroll-mt-[var(--header-h)]">
-        <div className="container-x">
+      <section aria-labelledby="competencies-title" className="section-y">
+        <div id="capabilities" className="container-x scroll-mt-[calc(var(--header-h)+24px)]">
           <SectionHead id="competencies-title" title="Our competencies" />
           <div className="mt-[clamp(32px,4vw,56px)]">
             <CompetencyShowcase items={COMPETENCIES} />
