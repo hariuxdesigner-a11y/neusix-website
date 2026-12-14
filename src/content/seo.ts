@@ -63,7 +63,7 @@ export const SEO: Record<string, Seo> = {
   "/our-work/case-studies": {
     title: "AI Transformation Case Studies | NeuSix",
     description:
-      "NeuSix case studies in healthcare, legal, aviation, travel retail, ports and manufacturing: AI transformation that moves from pilots to production.",
+      "NeuSix case studies in healthcare, audit, aviation, travel retail, ports and manufacturing: AI transformation that moves from pilots to production.",
     og: "case-studies",
   },
   "/case-studies/healthcare-life-sciences": {
@@ -74,11 +74,12 @@ export const SEO: Record<string, Seo> = {
   },
 
   "/case-studies/legal": {
-    title: "Enterprise LLM for Legal Research & Discovery | NeuSix",
+    title: "AI for Audit Evidence & Knowledge Management | NeuSix",
     description:
-      "Legal case study: an enterprise LLM layer for research and discovery that delivers faster discovery cycles, consistent synthesis and audit-ready outputs.",
+      "Audit case study: a governed AI platform that verifies transactions against source documents and searches approved internal knowledge with citations.",
     og: "cs-legal",
   },
+
   "/case-studies/airlines-aviation": {
     title: "Airline Biometrics, Digital Twin & Predictive AI | NeuSix",
     description:

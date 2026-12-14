@@ -252,7 +252,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
         {c.shipped.intro && <p className="max-w-[68ch] leading-relaxed">{c.shipped.intro}</p>}
         <ul className={`stagger flex flex-wrap gap-4 ${c.shipped.intro ? "mt-8" : ""}`}>
           {c.shipped.groups.map((g, k) => (
-            <li key={g.title} className="flex min-w-0 grow basis-full flex-col rounded-card border border-lilac-soft p-6 sm:p-7 md:basis-[calc(50%-8px)] xl:basis-[calc(33.333%-11px)]">
+            <li key={g.title} className={`flex min-w-0 grow basis-full flex-col rounded-card border border-lilac-soft p-6 sm:p-7 md:basis-[calc(50%-8px)] ${c.shipped.groups.length === 4 ? "" : "xl:basis-[calc(33.333%-11px)]"}`}>
               <span aria-hidden className="mb-3 font-mono text-xs text-lilac">{String(k + 1).padStart(2, "0")}</span>
               <h3 className="t-h4 !text-xl">{g.title}</h3>
               {g.text && <p className="mt-3 text-sm leading-relaxed">{g.text}</p>}
