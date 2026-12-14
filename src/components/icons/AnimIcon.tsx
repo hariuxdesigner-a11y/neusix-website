@@ -37,6 +37,8 @@ export type AnimIconName =
   | "blockchain"
   | "iot"
   | "digital-twin"
+  | "edge"
+  | "sovereign"
   // navigation
   | "cases"
   | "industries"
@@ -355,6 +357,23 @@ const I: Partial<Record<AnimIconName, ReactNode>> = {
 };
 
 const EXTRA: Partial<Record<AnimIconName, ReactNode>> = {
+  edge: (
+    <>
+      {/* chip at the edge of a network, signal going out */}
+      <rect x="15" y="15" width="18" height="18" rx="2.5" />
+      <rect x="20" y="20" width="8" height="8" rx="1" className="o" />
+      <path d="M19 15v-5M24 15v-5M29 15v-5M19 38v-5M24 38v-5M29 38v-5M15 19h-5M15 24h-5M15 29h-5M38 19h-5M38 24h-5M38 29h-5" className="t" />
+      <path d="M36 8a8 8 0 0 1 4 4" className="ai-link" />
+    </>
+  ),
+  sovereign: (
+    <>
+      {/* model (stacked layers) held inside a shield */}
+      <path d="M24 5 L39 10 V22 C39 31 32.5 38.5 24 42 C15.5 38.5 9 31 9 22 V10 Z" />
+      <path d="M17 18 L24 14.5 L31 18 L24 21.5 Z" className="o" />
+      <path d="M17 23 L24 26.5 L31 23 M17 28 L24 31.5 L31 28" className="t ai-link" />
+    </>
+  ),
   "digital-twin": (
     <>
       {/* physical asset (solid) mirrored by its live model (dashed), linked by a data pulse */}

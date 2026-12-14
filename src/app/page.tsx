@@ -27,14 +27,24 @@ const COMPETENCIES: Competency[] = [
     area: "Enterprise AI",
   },
   {
-    label: "Robotics",
-    code: "ROB",
-    media: "comp-robotics",
-    icon: "robotics",
-    title: "Machines that see, plan and act safely.",
-    body: "From perception to motion planning, we build the software that lets robots, drones and autonomous equipment work alongside people on the floor and in the field.",
-    uses: ["Pick and inspect", "Autonomous navigation", "Teleoperation"],
-    area: "Physical AI",
+    label: "Edge Computing",
+    code: "EDG",
+    media: "hero-edge-ai",
+    icon: "edge",
+    title: "Intelligence where the data is born.",
+    body: "We compress, deploy and manage AI models on cameras, gateways, vehicles and on-site servers, so decisions happen in milliseconds, keep working offline and keep sensitive data on the premises.",
+    uses: ["On-device inference", "Fleet model updates", "Offline-first operations"],
+    area: "Edge AI",
+  },
+  {
+    label: "Building Sovereign Models",
+    code: "SOV",
+    media: "svc-modernization",
+    icon: "sovereign",
+    title: "Your models, your data, your rules.",
+    body: "We train, adapt and run language and vision models on infrastructure you control, in your region and in your languages, with the governance, evaluation and security that regulated work demands.",
+    uses: ["Private LLM hosting", "Domain fine-tuning", "Model governance"],
+    area: "Frontier & Sovereign Models",
   },
   {
     label: "Digital Twins",
@@ -57,15 +67,6 @@ const COMPETENCIES: Competency[] = [
     area: "AR / VR / XR / MR",
   },
   {
-    label: "Quantum Computing",
-    code: "QC",
-    media: "comp-quantum",
-    icon: "quantum",
-    title: "Ready for the next class of compute.",
-    body: "We help teams find the optimization and simulation problems where quantum and quantum-inspired methods could pay off, and run focused pilots that test them honestly.",
-    uses: ["Readiness assessment", "Optimization pilots", "Quantum-inspired solvers"],
-  },
-  {
     label: "Blockchain",
     code: "BCH",
     media: "comp-blockchain",
@@ -76,14 +77,23 @@ const COMPETENCIES: Competency[] = [
     area: "Blockchain",
   },
   {
-    label: "IoT",
-    code: "IOT",
-    media: "comp-iot",
-    icon: "iot",
-    title: "Every asset, connected and understood.",
-    body: "We connect sensors and machines from plant floor to field, stream their data reliably, and turn it into alerts, dashboards and digital twins.",
-    uses: ["Condition monitoring", "Fleet telemetry", "Remote control"],
-    area: "IoT",
+    label: "Robotics/IoT",
+    code: "ROB",
+    media: "comp-robotics",
+    icon: "robotics",
+    title: "Connected machines that see, plan and act safely.",
+    body: "We connect sensors, machines and robots from plant floor to field, and build the perception, motion planning and telemetry that let them work reliably alongside people.",
+    uses: ["Autonomous navigation", "Condition monitoring", "Teleoperation"],
+    area: "Physical AI",
+  },
+  {
+    label: "Quantum Computing",
+    code: "QC",
+    media: "comp-quantum",
+    icon: "quantum",
+    title: "Ready for the next class of compute.",
+    body: "We help teams find the optimization and simulation problems where quantum and quantum-inspired methods could pay off, and run focused pilots that test them honestly.",
+    uses: ["Readiness assessment", "Optimization pilots", "Quantum-inspired solvers"],
   },
 ];
 
@@ -95,7 +105,7 @@ export default function HomePage() {
         title="Harnessing AI to create relevance, not just competence"
         lede="We modernize systems, redesign how work gets done, and deploy production-grade AI that delivers measurable business impact."
         primary={{ label: "Connect with us", href: "/contact-us" }}
-        secondary={{ label: "Explore Services", href: "/services/services-neusix" }}
+        secondary={{ label: "Explore Capabilities", href: "/services/services-neusix" }}
         next={{ label: "See how we deliver", href: "#after-hero" }}
       />
       <div id="after-hero" className="scroll-mt-[var(--header-h)]" />
@@ -118,7 +128,7 @@ export default function HomePage() {
         align="split"
         title="Purpose-built AI transformation. Measurable outcomes"
         ctas={[
-          { label: "Explore Services", href: "/services/services-neusix" },
+          { label: "Explore Capabilities", href: "/services/services-neusix" },
           { label: "Connect with us", href: "/contact-us" },
         ]}
       >
