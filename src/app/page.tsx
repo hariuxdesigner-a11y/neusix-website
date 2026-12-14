@@ -105,7 +105,8 @@ export default function HomePage() {
         title="Harnessing AI to create relevance, not just competence"
         lede="We modernize systems, redesign how work gets done, and deploy production-grade AI that delivers measurable business impact."
         primary={{ label: "Connect with us", href: "/contact-us" }}
-        secondary={{ label: "Explore Capabilities", href: "/services/services-neusix" }}
+        secondary={{ label: "Explore Capabilities", href: "/#capabilities" }}
+        tertiary={{ label: "Explore Services", href: "/services/services-neusix" }}
         next={{ label: "See how we deliver", href: "#after-hero" }}
       />
       <div id="after-hero" className="scroll-mt-[var(--header-h)]" />
@@ -128,7 +129,8 @@ export default function HomePage() {
         align="split"
         title="Purpose-built AI transformation. Measurable outcomes"
         ctas={[
-          { label: "Explore Capabilities", href: "/services/services-neusix" },
+          { label: "Explore Capabilities", href: "/#capabilities" },
+          { label: "Explore Services", href: "/services/services-neusix" },
           { label: "Connect with us", href: "/contact-us" },
         ]}
       >
@@ -138,7 +140,7 @@ export default function HomePage() {
 
       <ServiceLibrary />
 
-      <section aria-labelledby="competencies-title" className="section-y">
+      <section id="capabilities" aria-labelledby="competencies-title" className="section-y scroll-mt-[var(--header-h)]">
         <div className="container-x">
           <SectionHead id="competencies-title" title="Our competencies" />
           <div className="mt-[clamp(32px,4vw,56px)]">

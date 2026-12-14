@@ -14,6 +14,7 @@ export function HomeHero({
   lede,
   primary,
   secondary,
+  tertiary,
   next,
 }: {
   eyebrow: string;
@@ -21,6 +22,7 @@ export function HomeHero({
   lede: string;
   primary: Cta;
   secondary: Cta;
+  tertiary?: Cta;
   next: Cta;
 }) {
   return (
@@ -52,6 +54,11 @@ export function HomeHero({
             <Button href={secondary.href} variant="light" className="!bg-paper/80 backdrop-blur hover:!bg-navy">
               {secondary.label}
             </Button>
+            {tertiary && (
+              <Button href={tertiary.href} variant="light" className="!bg-paper/80 backdrop-blur hover:!bg-navy">
+                {tertiary.label}
+              </Button>
+            )}
           </div>
         </div>
 
