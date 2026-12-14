@@ -15,13 +15,18 @@ export type CaseStudy = {
   card: Highlight[];
   executive: { paragraphs: string[]; flow?: string; bullets?: string[]; bulletsIntro?: string; highlightsTitle?: string; highlights?: string[] };
   outcomeHighlights: string[];
+  /** "Results at a glance" as titled cards (used instead of the outcomeHighlights bullets when present) */
+  resultCards?: { title: string; text: string }[];
   context: { intro: string; points: string[]; outro: string };
-  challenge: { intro: string; bottlenecks: string[] };
-  shipped: { intro: string; groups: { title: string; items: string[] }[] };
+  challenge: { intro?: string; bottlenecks: string[] };
+  shipped: { title?: string; intro?: string; groups: { title: string; items?: string[]; text?: string }[] };
+  /** quote for the dark mid-page banner (default: "Harnessing AI to create relevance, not just competence") */
+  banner?: string;
   howItWorks: { title: string; stages: Stage[] };
   outcomes: { title: string; items: string[] }[];
+  measuredTitle?: string;
   measured: { title: string; text: string }[];
-  governance: { intro?: string; items: string[] };
+  governance: { intro?: string; items: string[]; outro?: string };
 };
 
 export const FILTER_GROUPS = {
@@ -48,146 +53,85 @@ const ADOPTION = { title: "Adoption:", text: "active users, repeat usage, workfl
 export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "healthcare-life-sciences",
-    industry: "Healthcare & Life Sciences",
-    title: "AI-Powered Patient Growth & Lifetime Intelligence",
-    impact: "Lower CAC, stronger bookings, higher repeat visits, with transparency at every step",
-    tags: ["AI Transformation", "Decision Intelligence", "Workflow Automation", "CRM Enablement", "Growth & Retention"],
+    industry: "Healthcare & AI-Powered Marketing",
+    title: "Enterprise AI Platform for Patient Acquisition, Marketing Intelligence & Revenue Optimization",
+    impact:
+      "An integrated AI platform that empowers healthcare organizations to improve patient acquisition, prioritize high-potential leads, optimize marketing campaigns, and drive measurable marketing performance through intelligent automation.",
+    tags: ["Lead Scoring", "Campaign Intelligence", "Generative AI", "Conversational AI", "CRM Integration"],
     filters: { industry: "Healthcare", services: ["AI Transformation", "Decision Intelligence", "Automation"], themes: ["Personalization"] },
-    card: [
-      { value: "4.5%", label: "ROAS achieved", trend: "up" },
-      { value: "28%", label: "Conversion increase", trend: "up" },
-      { value: "22%", label: "CAC reduction", trend: "down" },
-    ],
+    card: [{ value: "4.5%", label: "ROAS achieved", trend: "up" }],
     executive: {
       paragraphs: [
-        "NeuSix partnered with a multi-location healthcare network (hospitals and specialty/aesthetic clinics) to build an end-to-end Patient Growth & Lifetime Intelligence system: a governed AI layer that improves performance across the full patient lifecycle:",
-      ],
-      flow: "Acquire → Convert → Retain → Grow",
-      bulletsIntro: "Instead of optimizing campaigns in isolation, the organization moved to a measurable operating system connecting:",
-      bullets: [
-        "Lead + campaign intelligence",
-        "Persona-driven engagement",
-        "Sales enablement with contextual scripts and objection handling",
-        "CRM-ready call summaries and next-best-actions",
-        "Lifetime intelligence (repeat, LTV, churn risk) with automated reactivation",
+        "NeuSix developed an integrated AI-powered marketing intelligence platform for healthcare organizations, bringing together Lead Scoring, Campaign Intelligence, Audience Insights, Script Generation, Content Generation, and Conversational AI.",
+        "The platform connects with healthcare CRM systems to transform lead data into actionable intelligence, support targeted campaign planning, streamline marketing communication, and improve prospective patient engagement. It enables marketing and business teams to make data-driven decisions across the patient acquisition lifecycle, with a focus on improving marketing ROI and operational efficiency.",
       ],
     },
-    outcomeHighlights: ["36% consult booking conversion rate achieved", "-22% CAC reduction", "4.5% ROAS uplift", "+15 locations deployed"],
+    outcomeHighlights: [],
+    resultCards: [
+      { title: "Smarter Patient Acquisition", text: "AI-powered lead scoring to identify and prioritize high-potential patient enquiries." },
+      { title: "ROI-Focused Campaign Planning", text: "Intelligent audience, location, and budget recommendations to support efficient marketing investments." },
+      { title: "Automated Marketing Intelligence", text: "AI-generated scripts, content, and campaign recommendations to streamline marketing operations." },
+      { title: "Connected Patient Engagement", text: "Conversational AI and CRM integration to support a more connected patient acquisition journey." },
+    ],
     context: {
-      intro: "The client operates a network of hospitals and specialty clinics across multiple locations. Patient acquisition and conversion happen through a blend of:",
-      points: ["Paid + organic campaigns", "Web forms and inbound calls", "WhatsApp/chat conversations", "Contact center / front-desk follow-ups", "CRM logging and appointment scheduling"],
-      outro: "Leadership’s goal was to build a **repeatable growth engine** that drives consistent outcomes across locations while remaining governed, measurable, and operationally adoptable.",
+      intro:
+        "Healthcare organizations invest significantly in digital marketing to attract prospective patients across multiple treatment categories and locations. However, converting marketing enquiries into actual patient visits requires effective lead management, targeted campaigns, and timely engagement.",
+      points: [],
+      outro:
+        "NeuSix addressed these requirements through an integrated AI platform designed to connect marketing intelligence, CRM data, campaign planning, and patient engagement workflows.",
     },
     challenge: {
-      intro: "Despite strong demand, performance varied widely across locations even with similar marketing investments.",
       bottlenecks: [
-        "Leads arrived with inconsistent data and duplicates",
-        "Limited visibility into what drives bookings (beyond dashboards)",
-        "Uneven follow-up discipline and conversion handling across teams",
-        "No persona-driven approach to engagement and call flows",
-        "Scripts and objection handling depended heavily on individual skill",
-        "Post-consult / post-treatment lifecycle was under-leveraged: repeat visits, dormant users, churn risk, and cross-sell",
+        "Improving marketing ROI and patient acquisition efficiency.",
+        "Identifying high-potential leads from large volumes of CRM enquiries.",
+        "Reducing manual effort in lead evaluation and follow-up prioritization.",
+        "Optimizing campaign budgets, target audiences, and geographical reach.",
+        "Streamlining treatment-specific marketing scripts and content creation.",
+        "Connecting multiple healthcare CRM systems with AI-driven marketing workflows.",
+        "Improving engagement with prospective patients through conversational AI.",
       ],
     },
     shipped: {
-      intro: "NeuSix shipped a modular system spanning acquisition, conversion, and lifetime value, designed for multi-location healthcare operations.",
+      title: "What NeuSix Delivered",
       groups: [
-        {
-          title: "Pillar A: Lead & Campaign Intelligence (Acquire)",
-          items: [
-            "Lead ingestion + validation + enrichment",
-            "De-duplication and unified lead schema",
-            "AI scoring engine (conversion likelihood + score drivers)",
-            "Persona clustering (tone, budget sensitivity, urgency)",
-            "Campaign intelligence and channel optimization",
-            "Segmenting for targeting and retargeting",
-          ],
-        },
-        {
-          title: "Pillar B: Sales Enablement & Script Intelligence (Convert)",
-          items: [
-            "AI Script Generator: contextual call script based on lead score, persona, interest, and budget sensitivity",
-            "Persona-Based Script Customization: adjust tone (luxury / price-sensitive / urgency-driven)",
-            "Objection Handling AI: real-time rebuttals (price, time constraints, trust, alternatives)",
-            "Call Summary Generator: structured notes auto-created for CRM logging",
-            "Conversion Recommendation Engine: next best action (discount / follow-up timing / alternate service)",
-            "Script Performance Analytics: track which scripts drive higher booking rates",
-          ],
-        },
-        {
-          title: "Pillar C: Customer Lifetime Intelligence (Retain & Grow)",
-          items: [
-            "Repeat Purchase Prediction: repurchase probability based on history and service type",
-            "Dormant User Detection: identify customers inactive after X days post-service",
-            "Cross-Sell Recommendation: suggest next best treatment/service",
-            "Reactivation Trigger Automation: WhatsApp/Email/SMS based on probability drop or dormancy",
-            "Churn Risk Alerts: flag reduced engagement or negative sentiment signals",
-            "Retargeting Audience Sync: push dormant/high-LTV segments to Meta/Google Ads",
-          ],
-        },
+        { title: "AI-Powered Lead Score Engine", text: "Assigns scores from 0–100 and classifies leads into Hot, Warm, and Cold categories based on available CRM attributes, supporting intelligent follow-up prioritization." },
+        { title: "Campaign Intelligence Engine", text: "Generates AI-powered recommendations for target audiences, locations, expected views, conversions, estimated revenue, and Cost Per Result (CPR), based on treatment, geography, and budget inputs." },
+        { title: "Audience Intelligence & Segmentation", text: "Supports structured audience understanding and segmentation to help marketing teams plan more targeted campaigns." },
+        { title: "AI Script Generation", text: "Generates treatment-specific marketing scripts aligned with campaign objectives and communication requirements." },
+        { title: "AI Content Generation", text: "Automates the creation of marketing content to support consistent and efficient campaign execution." },
+        { title: "AI Conversational Chatbot", text: "Supports automated conversational interactions with prospective patients through digital engagement channels." },
+        { title: "Multi-CRM Integration", text: "Integrates with healthcare CRM systems and connects lead information with AI-powered scoring and marketing intelligence workflows." },
       ],
     },
+    banner: "Turning healthcare marketing investments into intelligent patient acquisition strategies.",
     howItWorks: {
-      title: "How It Works (Lifecycle Flow)",
+      title: "How It Works",
       stages: [
-        {
-          label: "Stage 1",
-          title: "Acquire (Lead + Campaign Intelligence)",
-          body: [
-            "Leads from ads/forms/calls/WhatsApp enter a unified pipeline",
-            "Data is validated, standardized, and de-duplicated",
-            "Leads are scored and clustered into personas",
-            "Campaign intelligence identifies what works and what wastes spend",
-            "Segments are synced to ad platforms for improved targeting and retargeting",
-          ],
-        },
-        {
-          label: "Stage 2",
-          title: "Convert (Script Intelligence + Conversion Decision Support)",
-          body: [
-            "When a lead is assigned, the contact center / sales team receives a dynamic script tailored to: lead score, persona, interest area, and budget sensitivity",
-            "Script tone auto-adjusts based on persona positioning",
-            "Objection handling AI suggests real-time responses during calls",
-            "Post-call, the system generates a CRM-ready call summary",
-            "Next-best-action engine recommends follow-up timing, offers, or alternatives",
-            "Script analytics connects scripts to booking outcomes and creates an improvement loop",
-          ],
-        },
-        {
-          label: "Stage 3",
-          title: "Retain & Grow (Lifetime Intelligence + Reactivation Automation)",
-          body: [
-            "Customers are scored for repeat probability, churn risk, and LTV",
-            "Dormant customers are detected and flagged",
-            "Cross-sell recommendations are generated based on history",
-            "Reactivation triggers run targeted WhatsApp/Email/SMS campaigns",
-            "Segments are synced to ad platforms for lifecycle retargeting",
-          ],
-        },
+        { label: "Stage 1", title: "Capture", body: ["Connect healthcare CRM systems and capture lead information, treatment categories, campaign requirements, and budget inputs."] },
+        { label: "Stage 2", title: "Analyze", body: ["Evaluate lead potential, identify audience segments, and generate AI-driven campaign recommendations."] },
+        { label: "Stage 3", title: "Generate", body: ["Create treatment-specific marketing scripts, campaign content, and conversational responses."] },
+        { label: "Stage 4", title: "Optimize & Engage", body: ["Support lead prioritization, campaign planning, marketing decisions, and prospective patient engagement through integrated AI capabilities."] },
       ],
     },
     outcomes: [
-      { title: "Performance Outcomes (representative)", items: ["36% consult booking conversion rate achieved", "-22% reduction in CAC", "4.5% ROAS uplift"] },
-      // NOTE: as published on the live page (reads like manufacturing copy); flagged in docs/CONTENT-NOTES.md
-      { title: "Operational Outcomes", items: ["Reduced variance across shifts and operators", "Faster detection of issues and reduced rework", "Higher predictability in production flow and quality handling"] },
-      {
-        title: "Lifetime Outcomes (typical impact areas)",
-        items: ["Increased repeat visits through prediction + targeted reactivation", "Higher LTV through cross-sell recommendations", "Reduced churn risk through early alerts and intervention"],
-      },
+      { title: "Improved Patient Acquisition Strategy", items: ["Marketing teams can identify high-potential leads, prioritize follow-ups, and focus resources on enquiries with stronger conversion potential."] },
+      { title: "ROI-Driven Campaign Decisions", items: ["Campaign managers can evaluate audience, geographical locations, treatment categories, and budget recommendations to make more informed marketing investment decisions."] },
+      { title: "Connected Marketing & Patient Engagement", items: ["CRM integrations, AI-generated marketing communication, and conversational chatbot capabilities support a more streamlined patient acquisition workflow."] },
     ],
+    measuredTitle: "What We Evaluated",
     measured: [
-      { title: "Acquisition", text: "CAC, ROAS, lead quality index, lead-to-contact SLA" },
-      { title: "Conversion", text: "consult booking conversion rate (overall + by persona), script performance, objection patterns, follow-up compliance" },
-      { title: "Retention", text: "repeat rate, dormant % trend, reactivation conversion, churn risk distribution, LTV uplift" },
+      { title: "Lead Scoring Performance", text: "Evaluated lead classifications against available CRM information and observed conversion outcomes." },
+      { title: "Conversion Analysis", text: "Reviewed lead scoring patterns and conversion trends during the demonstration exercise." },
+      { title: "Campaign Intelligence", text: "Assessed the relevance of audience, location, budget, and campaign performance recommendations." },
+      { title: "Content Quality", text: "Reviewed AI-generated scripts and marketing content for relevance and campaign alignment." },
+      { title: "Integration & Engagement", text: "Evaluated CRM data integration and chatbot interactions within the configured scope." },
     ],
     governance: {
-      items: [
-        "Role-based access controls for lead and customer data",
-        "Audit trails for AI recommendations (why a lead was scored / why an action was suggested)",
-        "Monitoring for data pipeline health and drift signals",
-        "Human-in-the-loop controls for discounting and sensitive actions",
-        "Standardization templates to scale adoption across locations",
-      ],
+      intro:
+        "The platform uses CRM-sourced lead information and defined scoring thresholds to support consistent lead prioritization. AI-generated scores, campaign recommendations, and marketing content provide decision support, while business teams retain control over campaign execution and patient communication.",
+      items: [],
+      outro:
+        "CRM integrations enable connected information flows across healthcare systems. Marketing and sales teams can review AI-generated insights before making operational decisions, ensuring that AI supports rather than replaces business judgment.",
     },
   },
   {

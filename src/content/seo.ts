@@ -67,11 +67,12 @@ export const SEO: Record<string, Seo> = {
     og: "case-studies",
   },
   "/case-studies/healthcare-life-sciences": {
-    title: "AI Patient Growth & Lifetime Intelligence | NeuSix",
+    title: "AI Patient Acquisition & Marketing Intelligence | NeuSix",
     description:
-      "Healthcare & Life Sciences case study: lower CAC, stronger bookings and higher repeat visits with AI-powered patient growth and lifetime intelligence.",
+      "Healthcare case study: an AI platform for lead scoring, campaign intelligence, script and content generation, chatbots and CRM integration to grow patient acquisition.",
     og: "cs-healthcare-life-sciences",
   },
+
   "/case-studies/legal": {
     title: "Enterprise LLM for Legal Research & Discovery | NeuSix",
     description:

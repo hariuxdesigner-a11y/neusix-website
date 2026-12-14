@@ -150,11 +150,22 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
           <div>
             <p className="eyebrow reveal text-brand">Results</p>
             <h2 id="oh" className="t-h2 reveal mt-3">
-              Outcome Highlights
+              {c.resultCards ? "Results at a Glance" : "Outcome Highlights"}
             </h2>
-            <div className="reveal mt-8">
-              <Bullets items={c.outcomeHighlights} />
-            </div>
+            {c.resultCards ? (
+              <ul className="stagger mt-8 grid gap-3 sm:grid-cols-2">
+                {c.resultCards.map((r) => (
+                  <li key={r.title} className="rounded-card bg-paper p-5 ring-1 ring-ink/[.06]">
+                    <h3 className="font-semibold leading-snug text-ink">{r.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed">{r.text}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="reveal mt-8">
+                <Bullets items={c.outcomeHighlights} />
+              </div>
+            )}
           </div>
           <LineIcon src="/assets/outcome-banner.svg" mono stroke={1.4} className="mx-auto aspect-[445/446] w-full max-w-[460px] text-brand" />
         </div>
@@ -163,7 +174,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
       <Block id="ctx" title="Client Context">
         <div className="grid max-w-[1000px] gap-6">
           <p className="max-w-[68ch] leading-relaxed">{c.context.intro}</p>
-          <Bullets items={c.context.points} />
+          {c.context.points.length > 0 && <Bullets items={c.context.points} />}
           <p className="max-w-[68ch] leading-relaxed">
             <Rich text={c.context.outro} />
           </p>
@@ -176,8 +187,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
             <h2 id="chal" className="t-h2 reveal">
               The Challenge
             </h2>
-            <p className="reveal mt-5 max-w-[60ch] leading-relaxed">{c.challenge.intro}</p>
-            <h3 className="t-h4 reveal mt-8">Key bottlenecks</h3>
+            {c.challenge.intro && <p className="reveal mt-5 max-w-[60ch] leading-relaxed">{c.challenge.intro}</p>}
+            <h3 className={`t-h4 reveal ${c.challenge.intro ? "mt-8" : "mt-5"}`}>Key bottlenecks</h3>
             <div className="reveal mt-4">
               <Bullets items={c.challenge.bottlenecks} labelled />
             </div>
@@ -186,15 +197,18 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
         </div>
       </section>
 
-      <Block id="shipped" title="What NeuSix Shipped">
-        <p className="max-w-[68ch] leading-relaxed">{c.shipped.intro}</p>
-        <ul className="stagger mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <Block id="shipped" title={c.shipped.title ?? "What NeuSix Shipped"}>
+        {c.shipped.intro && <p className="max-w-[68ch] leading-relaxed">{c.shipped.intro}</p>}
+        <ul className={`stagger grid gap-4 md:grid-cols-2 xl:grid-cols-3 ${c.shipped.intro ? "mt-8" : ""}`}>
           {c.shipped.groups.map((g) => (
             <li key={g.title} className="rounded-card border border-lilac-soft p-6 sm:p-7">
               <h3 className="t-h4 !text-xl">{g.title}</h3>
-              <div className="mt-4 text-sm">
-                <Bullets items={g.items} />
-              </div>
+              {g.text && <p className="mt-3 text-sm leading-relaxed">{g.text}</p>}
+              {g.items && (
+                <div className="mt-4 text-sm">
+                  <Bullets items={g.items} />
+                </div>
+              )}
             </li>
           ))}
         </ul>
@@ -204,7 +218,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
         <div className="reveal relative isolate flex flex-col items-center gap-8 overflow-hidden rounded-[clamp(20px,2.4vw,32px)] bg-ink px-6 py-[clamp(48px,6vw,88px)] text-center text-paper">
           <Orbs preset="dark" dim />
           <h2 id="harness" className="t-h2 max-w-[22ch]">
-            Harnessing AI to create relevance, not just competence
+            {c.banner ?? "Harnessing AI to create relevance, not just competence"}
           </h2>
           <Button href="/contact-us" className="!bg-paper !text-ink hover:!bg-lilac-soft">
             Connect with us
@@ -217,13 +231,17 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
       </Block>
 
       <Block id="changed" title="Outcomes (What Changed)" className="bg-mist/60">
-        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <ul className={`grid gap-4 md:grid-cols-2 ${c.outcomes.length === 3 ? "xl:grid-cols-3" : "xl:grid-cols-4"}`}>
           {c.outcomes.map((o) => (
             <li key={o.title} className="rounded-card bg-paper p-6 sm:p-7">
               <h3 className="font-serif text-xl">{o.title}</h3>
-              <div className="mt-4 text-sm">
-                <Bullets items={o.items} />
-              </div>
+              {o.items.length === 1 ? (
+                <p className="mt-4 text-sm leading-relaxed">{o.items[0]}</p>
+              ) : (
+                <div className="mt-4 text-sm">
+                  <Bullets items={o.items} />
+                </div>
+              )}
             </li>
           ))}
         </ul>
@@ -232,7 +250,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
       <section aria-labelledby="measured" className="container-x section-y grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-center">
         <div>
           <h2 id="measured" className="t-h2 reveal">
-            What We Measured
+            {c.measuredTitle ?? "What We Measured"}
           </h2>
           <dl className="stagger mt-8 grid gap-6 sm:grid-cols-2">
             {c.measured.map((m) => (
@@ -249,7 +267,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
       <Block id="gov" title="Governance, Trust & Reliability" className="bg-mist/60">
         <div className="max-w-[900px] space-y-5">
           {c.governance.intro && <p className="leading-relaxed">{c.governance.intro}</p>}
-          <Bullets items={c.governance.items} labelled={c.slug === "airlines-aviation"} />
+          {c.governance.items.length > 0 && <Bullets items={c.governance.items} labelled={c.slug === "airlines-aviation"} />}
+          {c.governance.outro && <p className="leading-relaxed">{c.governance.outro}</p>}
         </div>
       </Block>
 
