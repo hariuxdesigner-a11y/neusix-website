@@ -173,7 +173,7 @@ img, svg, video { max-width: 100%; }
   .icon-mono [data-dash] { stroke: currentColor; }
   .draw-icon [data-dash] { vector-effect: non-scaling-stroke; stroke-width: calc(var(--icon-stroke, 1.4px) * .9); }
   .icon-knock [data-k="dark"] { fill: var(--knock); }
-  .js .draw-icon [data-d="s"] { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.65,0,.35,1); transition-delay: calc(var(--draw-delay, 0ms) + min(var(--k), 24) * 45ms); }
+  .js .draw-icon [data-d="s"] { stroke-dasharray: 1.1 1.1; stroke-dashoffset: 1.1; transition: stroke-dashoffset 1.6s cubic-bezier(.65,0,.35,1); transition-delay: calc(var(--draw-delay, 0ms) + min(var(--k), 24) * 45ms); }
   .js .draw-icon [data-d="f"] { opacity: 0; transform: scale(.4); transform-box: fill-box; transform-origin: center; transition: opacity .5s ease, transform .8s cubic-bezier(.34,1.56,.64,1); transition-delay: calc(var(--draw-delay, 0ms) + 450ms + min(var(--k), 24) * 35ms); }
   .js .draw-soft [data-d="f"] { opacity: 1; transform: none; transition: none; }
   .js .draw-icon.is-in [data-d], .js .is-active .draw-parent [data-d] { stroke-dashoffset: 0; opacity: 1; transform: none; }
