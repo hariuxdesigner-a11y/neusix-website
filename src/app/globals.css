@@ -499,3 +499,6 @@ html:has(.profile-drawer[open]) { overflow: hidden; }
   .profile-in { animation: none; }
   .lead-card:hover .lead-photo img { transform: none; }
 }
+
+/* decorative stage number in case-study "How it works" panels (pseudo-element: not read as text) */
+.stage-num::after { content: attr(data-n); }

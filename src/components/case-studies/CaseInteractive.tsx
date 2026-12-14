@@ -54,7 +54,9 @@ export function StageTabs({ stages }: { stages: Stage[] }) {
           </button>
         ))}
       </div>
-      <div key={i} role="tabpanel" id={`${id}-p`} aria-labelledby={`${id}-t${i}`} tabIndex={0} className="animate-[megaIn_.45s_ease-out] rounded-card bg-mist/70 p-7 sm:p-10">
+      <div key={i} role="tabpanel" id={`${id}-p`} aria-labelledby={`${id}-t${i}`} tabIndex={0} className="relative isolate flex min-h-[280px] animate-[megaIn_.45s_ease-out] flex-col overflow-hidden rounded-card bg-mist/70 p-7 sm:p-10">
+        {/* large stage number fills the panel's free space without competing with the text */}
+        <span aria-hidden data-n={String(i + 1).padStart(2, "0")} className="stage-num pointer-events-none absolute right-6 top-2 -z-10 select-none font-serif text-[clamp(140px,16vw,240px)] leading-none text-brand/[.07]" />
         <p className="text-xs font-semibold uppercase tracking-wide text-brand">{s.label.replace(/:$/, "")}</p>
         <h3 className="t-h3 mt-2">{s.title}</h3>
         {s.body.length === 0 ? null : listy ? (
@@ -81,6 +83,11 @@ export function StageTabs({ stages }: { stages: Stage[] }) {
             ))}
           </ul>
         )}
+        <div aria-hidden className="mt-auto flex gap-1.5 pt-8">
+          {stages.map((_, k) => (
+            <span key={k} className={`h-1 flex-1 rounded-full ${k <= i ? "bg-brand" : "bg-ink/10"}`} />
+          ))}
+        </div>
       </div>
     </div>
   );

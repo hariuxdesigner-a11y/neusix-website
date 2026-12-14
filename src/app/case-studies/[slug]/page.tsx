@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment, type ReactNode } from "react";
-import { CASE_STUDIES, getCaseStudy } from "@/content/case-studies";
+import { CASE_STUDIES, getCaseStudy, type CaseStudy } from "@/content/case-studies";
 import { LineIcon } from "@/components/motion/LineIcon";
 import { RelatedCarousel, StageTabs } from "@/components/case-studies/CaseInteractive";
 import { VideoHero } from "@/components/cinematic/VideoHero";
@@ -58,6 +58,52 @@ function Bullets({ items, dark = false, labelled = false }: { items: string[]; d
         );
       })}
     </ul>
+  );
+}
+
+/** Right-hand summary beside the Executive Summary when a case has no highlights box of its own:
+ *  headline figures from its card, plus industry, services and focus from its filters. */
+function AtAGlance({ c }: { c: CaseStudy }) {
+  const figures = c.card.filter((h) => h.value);
+  return (
+    <aside className="h-fit space-y-6 rounded-card bg-mist/70 p-7">
+      <h3 className="eyebrow text-brand">At a glance</h3>
+      {figures.length > 0 && (
+        <dl className="space-y-4">
+          {figures.map((h) => (
+            <div key={h.label}>
+              <dt className="sr-only">{h.label}</dt>
+              <dd className="font-serif text-[clamp(36px,3.4vw,48px)] leading-none text-navy">{h.value}</dd>
+              <dd className="mt-1.5 text-sm">{h.label}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <dl className="space-y-4 border-t border-ink/10 pt-5 text-sm">
+        <div>
+          <dt className="font-semibold text-ink">Industry</dt>
+          <dd className="mt-1">{c.industry}</dd>
+        </div>
+        {c.filters.services.length > 0 && (
+          <div>
+            <dt className="font-semibold text-ink">Services</dt>
+            <dd className="mt-2 flex flex-wrap gap-1.5">
+              {c.filters.services.map((sv) => (
+                <span key={sv} className="rounded-full bg-paper px-2.5 py-1 text-xs ring-1 ring-ink/[.08]">
+                  {sv}
+                </span>
+              ))}
+            </dd>
+          </div>
+        )}
+        {c.filters.themes.length > 0 && (
+          <div>
+            <dt className="font-semibold text-ink">Focus</dt>
+            <dd className="mt-1">{c.filters.themes.join(", ")}</dd>
+          </div>
+        )}
+      </dl>
+    </aside>
   );
 }
 
@@ -134,13 +180,15 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
             {c.executive.bulletsIntro && <p>{c.executive.bulletsIntro}</p>}
             {c.executive.bullets && <Bullets items={c.executive.bullets} />}
           </div>
-          {c.executive.highlights && (
+          {c.executive.highlights ? (
             <aside className="h-fit rounded-card bg-mist/70 p-7">
               <h3 className="font-semibold">{c.executive.highlightsTitle}</h3>
               <div className="mt-4 text-sm">
                 <Bullets items={c.executive.highlights} />
               </div>
             </aside>
+          ) : (
+            <AtAGlance c={c} />
           )}
         </div>
       </Block>
@@ -167,41 +215,42 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
               </div>
             )}
           </div>
-          <LineIcon src="/assets/outcome-banner.svg" mono stroke={1.4} className="mx-auto aspect-[445/446] w-full max-w-[460px] text-brand" />
+          <LineIcon src="/assets/outcome-banner.svg" mono stroke={1.4} className="mx-auto hidden aspect-[445/446] w-full max-w-[460px] text-brand lg:block" />
         </div>
       </section>
 
-      <Block id="ctx" title="Client Context">
-        <div className="grid max-w-[1000px] gap-6">
-          <p className="max-w-[68ch] leading-relaxed">{c.context.intro}</p>
-          {c.context.points.length > 0 && <Bullets items={c.context.points} />}
-          <p className="max-w-[68ch] leading-relaxed">
-            <Rich text={c.context.outro} />
-          </p>
-        </div>
-      </Block>
-
-      <section aria-labelledby="chal" className="section-box bg-mist/60">
-        <div className="container-x section-pad grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-center">
-          <div>
-            <h2 id="chal" className="t-h2 reveal">
-              The Challenge
-            </h2>
-            {c.challenge.intro && <p className="reveal mt-5 max-w-[60ch] leading-relaxed">{c.challenge.intro}</p>}
-            <h3 className={`t-h4 reveal ${c.challenge.intro ? "mt-8" : "mt-5"}`}>Key bottlenecks</h3>
-            <div className="reveal mt-4">
-              <Bullets items={c.challenge.bottlenecks} labelled />
-            </div>
+      <section aria-labelledby="ctx" className="container-x section-y grid gap-[clamp(28px,4vw,64px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div>
+          <h2 id="ctx" className="t-h2 reveal">
+            Client Context
+          </h2>
+          <div className="reveal mt-[clamp(20px,2.5vw,36px)] space-y-6">
+            <p className="max-w-[60ch] leading-relaxed">{c.context.intro}</p>
+            {c.context.points.length > 0 && <Bullets items={c.context.points} />}
+            <p className="max-w-[60ch] leading-relaxed">
+              <Rich text={c.context.outro} />
+            </p>
           </div>
-          <LineIcon src="/assets/cs-i2-3.svg" className="mx-auto aspect-square w-full max-w-[420px]" />
+        </div>
+        <div aria-labelledby="chal" role="region" className="reveal relative overflow-hidden rounded-card bg-mist/70 p-7 sm:p-10">
+          <LineIcon src="/assets/cs-i2-3.svg" className="pointer-events-none absolute -right-10 -top-10 hidden aspect-square w-[220px] opacity-25 sm:block" />
+          <h2 id="chal" className="t-h2 relative">
+            The Challenge
+          </h2>
+          {c.challenge.intro && <p className="relative mt-5 max-w-[60ch] leading-relaxed">{c.challenge.intro}</p>}
+          <h3 className={`t-h4 relative ${c.challenge.intro ? "mt-8" : "mt-6"}`}>Key bottlenecks</h3>
+          <div className="relative mt-4">
+            <Bullets items={c.challenge.bottlenecks} labelled />
+          </div>
         </div>
       </section>
 
       <Block id="shipped" title={c.shipped.title ?? "What NeuSix Shipped"}>
         {c.shipped.intro && <p className="max-w-[68ch] leading-relaxed">{c.shipped.intro}</p>}
-        <ul className={`stagger grid gap-4 md:grid-cols-2 xl:grid-cols-3 ${c.shipped.intro ? "mt-8" : ""}`}>
-          {c.shipped.groups.map((g) => (
-            <li key={g.title} className="rounded-card border border-lilac-soft p-6 sm:p-7">
+        <ul className={`stagger flex flex-wrap gap-4 ${c.shipped.intro ? "mt-8" : ""}`}>
+          {c.shipped.groups.map((g, k) => (
+            <li key={g.title} className="flex min-w-0 grow basis-full flex-col rounded-card border border-lilac-soft p-6 sm:p-7 md:basis-[calc(50%-8px)] xl:basis-[calc(33.333%-11px)]">
+              <span aria-hidden className="mb-3 font-mono text-xs text-lilac">{String(k + 1).padStart(2, "0")}</span>
               <h3 className="t-h4 !text-xl">{g.title}</h3>
               {g.text && <p className="mt-3 text-sm leading-relaxed">{g.text}</p>}
               {g.items && (
@@ -261,16 +310,23 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
             ))}
           </dl>
         </div>
-        <LineIcon src="/assets/cs-i3.svg" className="mx-auto aspect-[445/300] w-full max-w-[420px]" />
+        <LineIcon src="/assets/cs-i3.svg" className="mx-auto hidden aspect-[445/300] w-full max-w-[420px] lg:block" />
       </section>
 
-      <Block id="gov" title="Governance, Trust & Reliability" className="bg-mist/60">
-        <div className="max-w-[900px] space-y-5">
-          {c.governance.intro && <p className="leading-relaxed">{c.governance.intro}</p>}
-          {c.governance.items.length > 0 && <Bullets items={c.governance.items} labelled={c.slug === "airlines-aviation"} />}
-          {c.governance.outro && <p className="leading-relaxed">{c.governance.outro}</p>}
+      <section aria-labelledby="gov" className="section-box bg-mist/60">
+        <div className="container-x section-pad grid gap-[clamp(28px,4vw,64px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-start">
+          <div>
+            <h2 id="gov" className="t-h2 reveal">
+              Governance, Trust & Reliability
+            </h2>
+            {c.governance.intro && <p className="reveal mt-[clamp(20px,2.5vw,36px)] max-w-[56ch] leading-relaxed">{c.governance.intro}</p>}
+          </div>
+          <div className="reveal space-y-5 rounded-card bg-paper p-7 ring-1 ring-ink/[.05] sm:p-9">
+            {c.governance.items.length > 0 && <Bullets items={c.governance.items} labelled={c.slug === "airlines-aviation"} />}
+            {c.governance.outro && <p className="leading-relaxed">{c.governance.outro}</p>}
+          </div>
         </div>
-      </Block>
+      </section>
 
       <nav aria-label="More case studies" className="section-box border-y border-ink/5">
         <div className="container-x grid divide-y divide-ink/10 sm:grid-cols-2 sm:divide-x sm:divide-y-0">
