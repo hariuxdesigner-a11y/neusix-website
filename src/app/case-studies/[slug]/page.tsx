@@ -65,6 +65,8 @@ function Bullets({ items, dark = false, labelled = false }: { items: string[]; d
  *  headline figures from its card, plus industry, services and focus from its filters. */
 function AtAGlance({ c }: { c: CaseStudy }) {
   const figures = c.card.filter((h) => h.value);
+  const services = c.glance?.services ?? c.filters.services;
+  const focus = c.glance?.focus ?? c.filters.themes;
   return (
     <aside className="h-fit space-y-6 rounded-card bg-mist/70 p-7">
       <h3 className="eyebrow text-brand">At a glance</h3>
@@ -75,6 +77,7 @@ function AtAGlance({ c }: { c: CaseStudy }) {
               <dt className="sr-only">{h.label}</dt>
               <dd className="font-serif text-[clamp(36px,3.4vw,48px)] leading-none text-navy">{h.value}</dd>
               <dd className="mt-1.5 text-sm">{h.label}</dd>
+              {h.note && <dd className="mt-2 text-sm text-slate">{h.note}</dd>}
             </div>
           ))}
         </dl>
@@ -84,11 +87,11 @@ function AtAGlance({ c }: { c: CaseStudy }) {
           <dt className="font-semibold text-ink">Industry</dt>
           <dd className="mt-1">{c.industry}</dd>
         </div>
-        {c.filters.services.length > 0 && (
+        {services.length > 0 && (
           <div>
             <dt className="font-semibold text-ink">Services</dt>
             <dd className="mt-2 flex flex-wrap gap-1.5">
-              {c.filters.services.map((sv) => (
+              {services.map((sv) => (
                 <span key={sv} className="rounded-full bg-paper px-2.5 py-1 text-xs ring-1 ring-ink/[.08]">
                   {sv}
                 </span>
@@ -96,10 +99,10 @@ function AtAGlance({ c }: { c: CaseStudy }) {
             </dd>
           </div>
         )}
-        {c.filters.themes.length > 0 && (
+        {focus.length > 0 && (
           <div>
             <dt className="font-semibold text-ink">Focus</dt>
-            <dd className="mt-1">{c.filters.themes.join(", ")}</dd>
+            <dd className="mt-1">{focus.join(" · ")}</dd>
           </div>
         )}
       </dl>

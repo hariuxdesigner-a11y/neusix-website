@@ -2,7 +2,7 @@
    Add a new case study by appending an object here; listing, filters, detail page,
    sitemap and "related" carousel pick it up automatically. */
 
-export type Highlight = { value?: string; label: string; trend?: "up" | "down" };
+export type Highlight = { value?: string; label: string; trend?: "up" | "down"; /** supporting detail shown under the figure in "At a glance" */ note?: string };
 export type Stage = { label: string; title: string; body: string[] };
 
 export type CaseStudy = {
@@ -13,6 +13,8 @@ export type CaseStudy = {
   tags: string[];
   filters: { industry: string; services: string[]; themes: string[] };
   card: Highlight[];
+  /** "At a glance" panel overrides (default: services and themes from filters) */
+  glance?: { services?: string[]; focus?: string[] };
   executive: { paragraphs: string[]; flow?: string; bullets?: string[]; bulletsIntro?: string; highlightsTitle?: string; highlights?: string[] };
   outcomeHighlights: string[];
   /** "Results at a glance" as titled cards (used instead of the outcomeHighlights bullets when present) */
@@ -59,7 +61,18 @@ export const CASE_STUDIES: CaseStudy[] = [
       "An integrated AI platform that empowers healthcare organizations to improve patient acquisition, prioritize high-potential leads, optimize marketing campaigns, and drive measurable marketing performance through intelligent automation.",
     tags: ["Lead Scoring", "Campaign Intelligence", "Generative AI", "Conversational AI", "CRM Integration"],
     filters: { industry: "Healthcare", services: ["AI Transformation", "Decision Intelligence", "Automation"], themes: ["Personalization"] },
-    card: [{ value: "4.5%", label: "ROAS achieved", trend: "up" }],
+    card: [
+      {
+        value: "39.5%",
+        label: "Conversion rate among high-scoring leads",
+        trend: "up",
+        note: "83 conversions from 210 high-scoring leads during an 18-day evaluation.",
+      },
+    ],
+    glance: {
+      services: ["AI Transformation", "Decision Intelligence", "Marketing Automation", "CRM Integration", "Conversational AI"],
+      focus: ["Patient Acquisition", "Lead Intelligence", "Campaign Optimization", "Personalization"],
+    },
     executive: {
       paragraphs: [
         "NeuSix developed an integrated AI-powered marketing intelligence platform for healthcare organizations, bringing together Lead Scoring, Campaign Intelligence, Audience Insights, Script Generation, Content Generation, and Conversational AI.",
