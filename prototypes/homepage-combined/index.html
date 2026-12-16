@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuSix homepage, combined preview</title>
+<meta name="claude:search" content="Combined NeuSix homepage preview: the partner build hero, Purpose, capability cards and Why NeuSix, restyled into the v2 design system alongside the v2 sections.">
+<link rel="preload" as="font" type="font/woff2" href="f/lora.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="f/google-sans-flex.woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="preload" as="image" href="m/hero-film.jpg" media="(min-aspect-ratio:1/1)"><link rel="preload" as="image" href="m/hero-film-m.jpg" media="(max-aspect-ratio:1/1)">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ar" viewBox="0 0 16 16"><path d="M2.5 8h10.5M9 4l4 4-4 4"/></symbol>
+  <symbol id="i-ur" viewBox="0 0 16 16"><path d="M5 11l6-6M6.5 5H11v4.5"/></symbol>
+  <symbol id="i-ch" viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></symbol>
+  <symbol id="i-cl" viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></symbol>
+  <symbol id="i-cd" viewBox="0 0 16 16"><path d="M3.5 6 8 10.5 12.5 6"/></symbol>
+  <symbol id="i-dn" viewBox="0 0 16 16"><path d="M8 2.5v11M4 9.5l4 4 4-4"/></symbol>
+  <symbol id="i-pz" viewBox="0 0 16 16"><path d="M5.5 3.5v9M10.5 3.5v9"/></symbol>
+  <symbol id="i-pl" viewBox="0 0 16 16"><path d="M5 3.5l7 4.5-7 4.5z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+  <symbol id="arch" viewBox="0 0 495 529"><path d="M33.75 227C33.75 124 115 33.75 243 33.75C375 33.75 460.75 109 460.75 239V495.25" pathLength="1"/></symbol>
+</svg>
+
+<div class="prog" id="prog"></div>
+
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="NeuSix home"><img src="l/logo.svg" alt="NeuSix" width="94" height="16"></a>
+    <nav aria-label="Primary"><a href="#services">Capabilities</a><a href="#industries">Industries</a><a href="#impact">Case studies</a><a href="#why">About</a></nav>
+    <div class="hr"><a class="btn btn-p btn-sm" href="#cta">Contact <svg class="ico"><use href="#i-ar"/></svg></a><button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mnav">Menu <i></i></button></div>
+  </div>
+</header>
+<div class="mnav" id="mnav">
+  <a href="#services">Capabilities</a><a href="#industries">Industries</a><a href="#impact">Case studies</a><a href="#why">About</a>
+  <a class="btn btn-p" href="#cta">Connect with us <svg class="ico"><use href="#i-ar"/></svg></a>
+</div>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" aria-labelledby="h1">
+<style>
+/* Hero from the partner build: the NeuSix film fills the first screen in lilac, copy centred on a soft light.
+   Type as in the partner build: Lora headings, Google Sans Flex text; v2 colours, button and links. */
+.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:600px;height:100svh;overflow:hidden;background:var(--l100)}
+.hstage{position:absolute;inset:0;z-index:-10;overflow:hidden;background:var(--l100)}
+.hstage img,.hstage video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.hstage video{opacity:0;transition:opacity .7s}.hstage video.on{opacity:1}
+.hglow,.hveil{position:absolute;pointer-events:none}
+.hglow{inset:0;z-index:-6;background:radial-gradient(56% 50% at 50% 52%,rgba(252,252,253,.74),rgba(252,252,253,.36) 55%,rgba(252,252,253,.06) 85%)}
+.hveil{left:0;right:0;z-index:-4}
+.hveil.t{top:0;height:150px;background:linear-gradient(rgba(252,252,253,.85),rgba(252,252,253,.45) 50%,rgba(252,252,253,0))}
+.hveil.b{bottom:0;height:120px;background:linear-gradient(rgba(252,252,253,0),rgba(252,252,253,.7))}
+.hc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:calc(var(--head) + 24px);padding-bottom:clamp(72px,9vh,110px)}
+.heb{display:inline-flex;align-items:center;gap:12px;color:var(--navy)}
+.heb i{width:32px;height:1px;background:rgba(49,49,104,.5)}
+.h1{margin-top:20px;font:400 clamp(40px,4.45vw,64px)/1.1 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.hlede{max-width:34em;margin-top:24px;font-size:clamp(17px,1.32vw,19px);line-height:1.58;color:var(--slate);text-wrap:balance}
+.hacts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 28px;margin-top:36px}
+.hnext{position:absolute;left:0;right:0;bottom:clamp(14px,2.6vh,28px);width:max-content;margin-inline:auto;display:flex;align-items:center;gap:8px;min-height:44px;font:500 13px/18px var(--sans);color:var(--slate);white-space:nowrap;transition:color .25s}
+.hnext>span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid rgba(15,15,31,.18);transition:transform .3s var(--eo),border-color .25s}
+.hnext:hover{color:var(--ink)}.hnext:hover>span{transform:translateY(2px);border-color:rgba(15,15,31,.4)}
+.hnext .ico{width:11px;height:11px}
+.hlks{display:contents}
+/* portrait screens: the film's artwork sits in the lower half, so the copy moves up and gets its own light */
+@media(max-aspect-ratio:1/1){
+ .hc{justify-content:flex-start;padding-top:calc(var(--head) + clamp(32px,7vh,72px));padding-bottom:0}
+ .hglow{background:radial-gradient(90% 46% at 50% 30%,rgba(252,252,253,.86),rgba(252,252,253,.5) 55%,rgba(252,252,253,0) 88%)}
+}
+@media(max-width:767px){
+ .hero{min-height:640px}
+ .h1{font-size:clamp(32px,8.8vw,40px);line-height:1.1;letter-spacing:-.03em}
+ .hlede{font-size:17px;margin-top:20px}
+ .hacts{flex-direction:column;gap:18px;margin-top:28px}
+ .hlks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px}
+}
+</style>
+  <div class="hstage" id="hstage" aria-hidden="true"><picture><source media="(max-aspect-ratio:1/1)" srcset="m/hero-film-m.jpg"><img id="hpo" src="m/hero-film.jpg" alt="" fetchpriority="high" decoding="async"></picture><video id="hv" muted loop playsinline preload="none"></video></div>
+  <i class="hglow" aria-hidden="true"></i><i class="hveil t" aria-hidden="true"></i><i class="hveil b" aria-hidden="true"></i>
+  <div class="wrap hc">
+    <span class="eb heb rv"><i aria-hidden="true"></i>Shipping Impact<i aria-hidden="true"></i></span>
+    <h1 class="h1" id="h1"><span class="ln"><span>Harnessing AI to</span></span><span class="ln"><span style="--d:.06s">create relevance,</span></span><span class="ln"><span style="--d:.12s">not just competence</span></span></h1>
+    <p class="hlede rv" style="--d:.3s">We modernize systems, redesign how work gets done, and deploy production-grade AI that delivers measurable business impact.</p>
+    <div class="hacts rv" style="--d:.4s"><a class="btn btn-p" id="hb1" href="#cta">Connect with us <svg class="ico"><use href="#i-ar"/></svg></a><span class="hlks"><a class="lk" id="hb2" href="#competencies">Explore competencies <svg class="ico"><use href="#i-ar"/></svg></a><a class="lk" id="hb3" href="#services">Explore services <svg class="ico"><use href="#i-ar"/></svg></a></span></div>
+  </div>
+  <a class="hnext rv" href="#clients" style="--d:.55s">See how we deliver <span aria-hidden="true"><svg class="ico" viewBox="0 0 16 16"><path d="M4 6.5l4 4 4-4"/></svg></span></a>
+</section>
+
+<!-- ============ CLIENTS ============ -->
+<section class="cli" id="clients" aria-labelledby="cli-t">
+<style>
+.cli{border-bottom:1px solid var(--line);margin-top:clamp(32px,4vw,56px)}
+.split{display:grid;grid-template-columns:302px minmax(0,1fr);column-gap:24px;align-items:center}
+.cli .split{padding-block:38px}
+.mq{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-t{display:flex;align-items:center;width:max-content;gap:clamp(40px,5vw,80px);padding-right:clamp(40px,5vw,80px);will-change:transform}
+.mq img{height:28px;width:auto;filter:grayscale(1) brightness(0);opacity:.6;transition:filter .3s,opacity .3s}
+.mq img:hover{filter:none;opacity:1}
+.mqw{position:relative}
+.mq.static{-webkit-mask-image:none;mask-image:none}.mq.static .mq-t{flex-wrap:wrap;width:auto;justify-content:center;row-gap:24px}
+@media(max-width:1023px){.split{grid-template-columns:1fr;row-gap:22px}}
+</style>
+  <div class="wrap split">
+    <div class="rv"><span class="eb">Our Clients</span><h2 class="ttl" id="cli-t">Trusted by enterprise teams</h2></div>
+    <div class="mqw rv" style="--d:.15s"><div class="mq" data-speed="42" data-base="28"><div class="mq-t">
+      <img src="l/tiger-analytics.svg" alt="Tiger Analytics"><img src="l/onward-technologies.svg" alt="Onward Technologies"><img src="l/volante.webp" alt="Volanté Technologies"><img src="l/suri-co.webp" alt="Suri &amp; Co. Chartered Accountants"><img src="l/vigilant360.webp" alt="Vigilant360"><img src="l/lloyd-laboratories.webp" alt="Lloyd Laboratories"><img src="l/geri-care.webp" alt="Geri Care"><img src="l/8bit-ai.webp" alt="8bit.ai"><img src="l/glosel.webp" alt="Glosel"><img src="l/path-script.webp" alt="Pathscript"><img src="l/isaac-luxe.webp" alt="Isaac Luxe" data-boost="1.25"><img src="l/nucalm.webp" alt="NuCalm"><img src="l/steril-gene.webp" alt="Steril-Gene Life Sciences"><img src="l/epic-hospital.webp" alt="EPIC Hospital"><img src="l/trinetix.webp" alt="Trinetix">
+    </div></div></div>
+  </div>
+</section>
+
+<!-- ============ STATS + TALENT ============ -->
+<section class="st" aria-label="NeuSix at a glance">
+<style>
+.st .wrap{padding-block:58px}
+.st dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.st dl>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:18px;padding-left:20px;border-left:1px solid var(--line)}
+.num{font:400 clamp(48px,4.9vw,70px)/1 var(--serif);letter-spacing:-.01em;font-variant-numeric:lining-nums proportional-nums}
+.st dt{font-size:14px;line-height:22px;color:var(--slate);max-width:15em}
+.tal{margin-top:64px;padding-top:38px;border-top:1px solid var(--line)}
+.tal .mq img{opacity:.7}
+@media(max-width:767px){.st dl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}}
+</style>
+  <div class="wrap">
+    <dl data-stg>
+      <div class="rv"><dt>PhDs on our team</dt><dd class="num" data-count="6">6</dd></div>
+      <div class="rv"><dt>average ROI delivered to clients</dt><dd class="num" data-count="250%">250%</dd></div>
+      <div class="rv"><dt>client satisfaction</dt><dd class="num" data-count="98%">98%</dd></div>
+      <div class="rv"><dt>years of combined applied research experience</dt><dd class="num" data-count="160+">160+</dd></div>
+    </dl>
+    <div class="tal split">
+      <div class="rv"><span class="eb">Our Talent</span><h2 class="ttl">Building NeuSix with outcome-driven talent shaped @</h2></div>
+      <div class="mqw rv" style="--d:.15s"><div class="mq" data-speed="34" data-base="30"><div class="mq-t">
+        <img src="l/t-apple.webp" alt="Apple"><img src="l/t-google.webp" alt="Google"><img src="l/t-microsoft.webp" alt="Microsoft"><img src="l/t-deloitte.webp" alt="Deloitte"><img src="l/t-datamatics.webp" alt="Datamatics"><img src="l/t-bank-of-america.webp" alt="Bank of America">
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PURPOSE ============ -->
+<section class="pur sec" aria-labelledby="pur-t">
+<style>
+/* Purpose from the partner build: statement on the left, graded footage on the right. */
+.pur-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,80px);align-items:center}
+.pur .h2{max-width:14em}
+.fill{margin-top:24px;max-width:34em;font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:var(--ink)}
+.fill .w{opacity:.22;transition:opacity .25s linear}
+.pur .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:32px}
+.purm{position:relative;aspect-ratio:5/4;border-radius:clamp(16px,1.67vw,24px);overflow:hidden;background:#cdb3d6}
+.purm img,.purm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.purm video{opacity:0;transition:opacity .8s}.purm video.on{opacity:1}
+/* Tablet and phone: the footage sits above the copy, edge to edge, and melts into the page at both ends like the Approach image. */
+@media(max-width:1023px){
+.pur{padding-top:clamp(8px,2vw,20px);padding-bottom:clamp(40px,7vw,64px)}
+.pur-g{grid-template-columns:1fr;gap:0}
+.purm{order:-1;margin-inline:calc(var(--gut)*-1);aspect-ratio:16/10;border-radius:0;background:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 52%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 52%,transparent 100%)}
+.pur-g>div{position:relative;z-index:1;margin-top:clamp(-128px,-12vw,-44px)}
+}
+@media(max-width:767px){.purm{aspect-ratio:1/1}}
+</style>
+  <div class="wrap pur-g">
+    <div>
+      <h2 class="h2" id="pur-t"><span class="ln"><span>Purpose-built AI transformation.</span></span><span class="ln"><span style="--d:.08s">Measurable outcomes</span></span></h2>
+      <p class="fill" data-fill>NeuSix helps organizations move beyond competence to true relevance by modernizing systems, redesigning how work gets done, and deploying production-grade AI that delivers real operational and business impact.</p>
+      <div class="acts rv"><a class="btn btn-p" href="#competencies">Explore Capabilities <svg class="ico"><use href="#i-ar"/></svg></a><a class="lk" href="#cta">Connect with us <svg class="ico"><use href="#i-ar"/></svg></a></div>
+    </div>
+    <figure class="purm cl" id="purm" aria-hidden="true"><picture><source media="(max-width:767px)" srcset="m/home-purpose-sq.jpg"><img src="m/home-purpose.jpg" alt="" loading="lazy" decoding="async"></picture><video muted loop playsinline preload="none" data-src="m/home-purpose.mp4" data-src-m="m/home-purpose-sq.mp4"></video></figure>
+  </div>
+</section>
+
+<!-- ============ MICROSERVICES LIBRARY ============ -->
+<section class="lib sec" id="library" aria-labelledby="lib-t">
+<style>
+.libi{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:40px}
+.libi .lead{max-width:640px;font-size:16px;line-height:1.6}
+.ctr{display:flex;gap:8px;flex:none}
+.ctr button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:border-color .25s,background .25s}
+.ctr button:hover{border-color:var(--ink);background:#fff}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:32px calc(var(--gut)*-1) 0;padding:4px var(--gut) 10px;scroll-padding-inline:var(--gut)}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 clamp(248px,20.6vw,296px);scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px;text-align:left;background:var(--paper2);border:1px solid var(--line);border-radius:14px;transition:background .3s,border-color .3s,box-shadow .3s}
+.card:hover{background:var(--l50)}
+.card[aria-pressed=true]{background:var(--l50);border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.card .meta{display:flex;justify-content:space-between;gap:8px;font:500 11px/14px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card .meta b{font-weight:500;color:var(--brand)}
+.card .dr{display:block;margin:6px -2px 2px}
+.card .ct{display:block;font:500 18px/26px var(--sans);letter-spacing:-.005em;margin-top:4px}
+.card p{flex:1;font-size:14px;line-height:22px;color:var(--slate)}
+.card .cgo{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font:500 14px/20px var(--sans);color:var(--brand)}
+.card:hover .cgo .ico{transform:translateX(3px)}.card[aria-pressed=true] .cgo .ico{transform:none}
+/* capability drawings from the partner build, recoloured to v2 tokens and set in our mono */
+.ap-svg{width:100%;height:auto;overflow:visible;clip-path:inset(-4px)}
+.ap-svg .ap-ln{fill:none;stroke:var(--ink);stroke-opacity:.72;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.ap-svg .ap-thin{stroke-opacity:.28;stroke-width:1}
+.ap-svg .ap-ac{fill:none;stroke:var(--brand);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.ap-svg .ap-paper{fill:var(--paper)}
+.ap-svg .ap-fillac{fill:rgba(64,62,142,.1)}
+.ap-svg .ap-hl{fill:rgba(239,112,61,.22);stroke:var(--signal);stroke-width:1}
+.ap-svg .ap-dot,.ap-svg .ap-tagbg{fill:var(--signal)}
+.ap-svg .ap-lbl{font:500 7.5px/1 var(--mono);fill:var(--slate);letter-spacing:.04em}
+.ap-svg .ap-lbl-ac{fill:var(--brand)}.ap-svg .ap-lbl-w{fill:#fff}
+.ap-svg .ap-dash{stroke-dasharray:3 3}
+.ap-svg .ap-flow{stroke-dasharray:4 4;animation:ap-flow 1s linear infinite}
+.ap-svg .ap-pulse{transform-box:fill-box;transform-origin:center;animation:ap-pulse 1.8s ease-in-out infinite}
+.ap-svg .ap-chunk{animation:ap-chunk 3s steps(1) infinite}
+.ap-svg .ap-field{animation:ap-field 3.2s ease-in-out infinite both}
+.ap-svg .ap-brackets{transform-box:fill-box;transform-origin:center;animation:ap-brackets 2.4s cubic-bezier(.6,0,.3,1) infinite}
+.ap-svg .ap-twin{animation:ap-twin 2.4s ease-in-out infinite}
+.ap-svg .ap-token{animation:ap-token 2.4s ease-in-out infinite both}
+.ap-svg .ap-draw{stroke-dasharray:120;stroke-dashoffset:120;animation:ap-draw 3.2s cubic-bezier(.6,0,.3,1) infinite}
+.ap-svg .ap-tick{stroke-dasharray:14;stroke-dashoffset:14;animation:ap-tick 3s ease-out infinite}
+.lib.paused .ap-svg *{animation-play-state:paused!important}
+@keyframes ap-flow{to{stroke-dashoffset:-16}}
+@keyframes ap-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.55}}
+@keyframes ap-chunk{0%{transform:translateY(-16px)}33%{transform:translateY(0)}66%{transform:translateY(16px)}}
+@keyframes ap-field{0%,15%{opacity:0;transform:translateX(-6px)}30%,85%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes ap-brackets{0%,100%{transform:scale(1.12);opacity:.5}45%,70%{transform:scale(1);opacity:1}}
+@keyframes ap-twin{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes ap-token{0%,20%{opacity:0}40%,85%{opacity:1}100%{opacity:0}}
+@keyframes ap-draw{0%{stroke-dashoffset:120}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:120;opacity:0}}
+@keyframes ap-tick{0%,20%{stroke-dashoffset:14}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:14}}
+@media(prefers-reduced-motion:reduce){.ap-svg *{animation:none!important}.ap-svg .ap-draw,.ap-svg .ap-tick{stroke-dashoffset:0}}
+.cloud{position:relative;overflow:clip;height:clamp(520px,44vw,640px);margin-top:40px;background:radial-gradient(closest-side,rgba(226,227,245,.7),rgba(252,252,253,0))}
+.cloud canvas,.cloud .lines{position:absolute;inset:0;width:100%;height:100%}
+.cloud .lines{pointer-events:none;overflow:visible}
+.focal{position:absolute;left:50%;top:50%;z-index:3;isolation:isolate;transform:translate(-50%,-50%);padding:8px 16px 12px;text-align:center}
+/* soft frosted halo: the sphere blurs and fades behind the number, no hard edge */
+.focal::before{content:"";position:absolute;inset:-46% -30%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(252,252,253,.9),rgba(252,252,253,.72) 48%,rgba(252,252,253,0));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:radial-gradient(closest-side,#000 42%,transparent);mask-image:radial-gradient(closest-side,#000 42%,transparent)}
+.focal b{display:block;margin-top:6px;font:400 clamp(72px,8.4vw,120px)/.95 var(--serif);letter-spacing:-.01em;font-variant-numeric:lining-nums proportional-nums}
+.pill{position:absolute;z-index:2;max-width:min(88vw,380px);overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;background:#fff;border:1px solid var(--line2);border-radius:6px;font:400 13px/1 var(--sans);white-space:nowrap;box-shadow:0 6px 18px -12px rgba(49,49,104,.35);transform:translate(var(--tx,0),-50%);transition:opacity .5s,filter .5s,transform .6s var(--eo)}
+.pill::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--brand);flex:none}
+.pill.live::before{background:var(--signal)}
+.pill.out{opacity:0;filter:blur(4px);transform:translate(var(--tx,0),calc(-50% + 6px))}
+.libc{text-align:center;margin-top:8px}
+.libc p{max-width:44em;margin-inline:auto;color:var(--slate)}
+.hint{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px 20px;margin-top:16px;font:500 11px/14px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:1023px){.cloud{height:640px}}
+@media(max-width:767px){.libi{flex-direction:column;align-items:flex-start}.cloud{height:600px}.pill{height:30px;font-size:12px}}
+</style>
+  <div class="wrap">
+    <span class="eb rv">Microservices library</span>
+    <h2 class="h2" id="lib-t"><span class="ln"><span>600 building blocks, ready to assemble</span></span><span class="ln sub"><span style="--d:.08s">Start your POC or MVP from proven parts.</span></span></h2>
+    <div class="libi rv">
+      <p class="lead">Twelve capability areas, each made of distinct, reusable services we combine into working systems. Pick an area to see what is inside it.</p>
+      <div class="ctr" role="group" aria-label="Scroll capability areas"><button id="lpv" type="button" aria-label="Previous areas"><svg class="ico"><use href="#i-cl"/></svg></button><button id="lnx" type="button" aria-label="Next areas"><svg class="ico"><use href="#i-ch"/></svg></button></div>
+    </div>
+    <div class="rail rv" id="rail" style="--d:.1s"></div>
+    <div class="cloud" id="cloud" aria-hidden="true">
+      <canvas id="cv"></canvas><svg class="lines" id="lines"></svg>
+      <div class="focal"><span class="eb" id="fcL">Services</span><b id="fcN">600</b></div>
+      <div id="pills"></div>
+    </div>
+    <p class="sr" id="capT" aria-live="polite">Reusable services across 12 capability areas, from document AI to digital twins and edge devices.</p>
+  </div>
+</section>
+
+<!-- ============ COMPETENCIES ============ -->
+<section class="comp sec" id="competencies" aria-labelledby="cmp-t">
+<style>
+.comp{padding-top:0}
+.comp .h2{margin-bottom:48px}
+.cp{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:1fr auto;column-gap:56px;padding:46px}
+.cpbg{position:absolute;inset:0;z-index:-2}
+.cpbg .gr{opacity:0;transition:opacity .8s}.cpbg .gr.on{opacity:1}
+.cpveil{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(244,232,246,.95),rgba(244,232,246,.84) 46%,rgba(244,232,246,.38) 76%,rgba(244,232,246,.22))}
+.cpst{max-width:660px}
+.cpst h3{margin-top:14px;max-width:12em;font:400 clamp(34px,3.9vw,56px)/1.07 var(--serif);letter-spacing:-.01em}
+.cpst p{margin-top:22px;max-width:36em;font-size:clamp(16px,1.25vw,18px);line-height:1.6;color:var(--slate)}
+.swap{animation:swap .6s var(--eo)}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}}
+.glass{align-self:start;padding:12px;border-radius:16px;background:rgba(252,252,253,.78);border:1px solid rgba(255,255,255,.8);box-shadow:0 30px 60px -36px rgba(49,49,104,.45)}
+.gh{display:flex;justify-content:space-between;padding:6px 8px 12px;font:500 11px/14px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.tabs{display:grid;gap:5px}
+.tab{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 12px 8px 10px;border-radius:10px;background:#fff;text-align:left;font:500 14px/1.3 var(--sans);transition:background .3s,color .3s,transform .4s var(--eo)}
+.tab:hover{transform:translateX(2px)}
+.tab .ic{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:8px;background:var(--paper2)}
+.tab .ic svg{width:18px;height:18px;fill:none;stroke:var(--navy);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.tab .rg{width:16px;height:16px;margin-left:auto;flex:none;opacity:0}
+.rg circle{fill:none;stroke-width:2}.rg .t{stroke:rgba(252,252,253,.28)}
+.rg .f{stroke:var(--paper);stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:8px 8px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.tab[aria-selected=true] .rg{opacity:1}
+.tab[aria-selected=true] .rg .f{animation:ring var(--dur,4.5s) linear forwards}
+.paused .tab .rg .f,.paused .ipg i,.paused .opg{animation-play-state:paused!important}
+@keyframes ring{to{stroke-dashoffset:0}}
+.cpbt{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:32px}
+.uses{display:flex}
+.uses li{padding:0 clamp(28px,3.3vw,48px);border-left:1px solid rgba(15,15,31,.16)}
+.uses li:first-child{padding-left:0;border:0}
+.uses b i{display:block;font-style:normal}
+.uses span{font:400 12px/16px var(--mono);color:var(--brand)}
+.uses b{display:block;margin-top:6px;font:500 clamp(18px,1.6vw,22px)/1.25 var(--sans);letter-spacing:-.01em}
+.cplk{display:inline-flex;align-items:center;gap:14px;font:500 clamp(17px,1.4vw,20px)/1.3 var(--sans);letter-spacing:-.01em;text-align:right}
+.cplk i{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:var(--ink);color:#fff;transition:transform .4s var(--eo)}
+.cplk:hover i{transform:translateX(4px)}
+@media(max-width:1023px){.cp{grid-template-columns:1fr;min-height:0;padding:28px}.glass{margin-top:32px}.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.cpbt{flex-direction:column;align-items:flex-start}.cplk{text-align:left}.cpveil{background:linear-gradient(180deg,rgba(244,232,246,.94),rgba(244,232,246,.82))}}
+/* Below desktop each use reads on one line. */
+@media(max-width:1023px){.uses b i{display:inline}.uses b{white-space:nowrap}}
+@media(min-width:768px) and (max-width:1023px){.uses b{font-size:17px}.uses li{padding:0 clamp(18px,2.6vw,28px)}}
+@media(max-width:767px){.cp{padding:20px;border-radius:20px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tab .ic{display:none}.tab{font-size:13px;min-height:48px}.uses{flex-direction:column;gap:14px}.uses li{padding:0;border:0}.uses b{margin-top:4px;white-space:normal}}
+</style>
+  <div class="wrap">
+    <h2 class="h2" id="cmp-t"><span class="ln"><span>Our competencies</span></span></h2>
+    <div class="cp cl" id="cp">
+      <div class="cpbg" id="cpbg"></div><div class="cpveil"></div>
+      <div class="cpst" id="cpst" role="tabpanel" aria-live="off">
+        <span class="eb" id="cpl">Enterprise Automation</span>
+        <h3 id="cph">Work that runs itself, with people in charge.</h3>
+        <p id="cpp">We combine document AI, agents and workflow orchestration to take repetitive steps out of finance, operations and service, with approvals and audit trails built in.</p>
+      </div>
+      <div class="glass">
+        <div class="gh"><span>8 competencies</span><span id="cpc">NX-AUT</span></div>
+        <div class="tabs" id="cpt" role="tablist" aria-label="Competencies"></div>
+      </div>
+      <div class="cpbt">
+        <ol class="uses" id="cpu"></ol>
+        <a class="cplk" id="cpk" href="#library"><span>See 80 Enterprise AI services</span><i><svg class="ico"><use href="#i-ar"/></svg></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="svc sec" id="services" aria-labelledby="svc-t">
+<style>
+.svc{padding-top:0}
+.hrw{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:64px}
+.svl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(48px,6.7vw,96px);border-bottom:1px solid var(--line)}
+.svl li{position:relative}
+.svl li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);transform-origin:left;transition:transform 1.3s var(--eo);transition-delay:var(--d,0s)}
+.js .svl li:not(.in)::before{transform:scaleX(0)}
+.svl a{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:24px;padding:28px 0 32px}
+.svl svg.si{width:40px;height:40px;fill:none;stroke:var(--navy);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.svl svg.si .dt{fill:var(--navy);stroke:none}
+.svl svg.si path,.svl svg.si circle,.svl svg.si rect{transition:stroke .3s}
+.svl h3{font:400 clamp(20px,1.7vw,24px)/1.25 var(--serif);letter-spacing:-.01em;transition:color .3s}
+.svl p{margin-top:8px;max-width:30em;font-size:14px;line-height:22px;color:var(--slate)}
+.svl .lk{margin-top:14px;font-size:14px}
+.svl a:hover h3{color:var(--brand)}.svl a:hover svg.si{stroke:var(--brand)}
+.svl a:hover .lk::after{transform:scaleX(1);transform-origin:left}.svl a:hover .lk .ico{transform:translateX(4px)}
+@media(max-width:767px){.svl{grid-template-columns:1fr}.hrw{flex-direction:column;align-items:flex-start;margin-bottom:40px}}
+</style>
+  <div class="wrap">
+    <div class="hrw">
+      <div><span class="eb rv">Services</span><h2 class="h2" id="svc-t"><span class="ln"><span>Our Services</span></span></h2></div>
+      <a class="lk rv" href="#services">All Services <svg class="ico"><use href="#i-ar"/></svg></a>
+    </div>
+    <ul class="svl" data-stg>
+      <li class="rv"><a href="#services"><svg class="si" viewBox="0 0 40 40"><circle cx="9" cy="9" r="3.5"/><circle cx="31" cy="9" r="3.5"/><circle cx="9" cy="31" r="3.5"/><path d="M12.5 31H22a6 6 0 0 0 6-6v-12.5M12.5 9h15M9 12.5v15"/><circle class="dt" cx="31" cy="31" r="2"/></svg><div><h3>AI Transformation</h3><p>Move from pilots to production with a governed roadmap, delivery engine, and measurable outcomes.</p><span class="lk">Explore <svg class="ico"><use href="#i-ar"/></svg></span></div></a></li>
+      <li class="rv"><a href="#services"><svg class="si" viewBox="0 0 40 40"><path d="M32 15a13 13 0 1 0 1 9"/><path d="M33 7v8h-8"/><rect x="15" y="15" width="10" height="10"/></svg><div><h3>Modernization</h3><p>Make legacy systems cloud-native and AI-ready, without disrupting critical operations.</p><span class="lk">Explore <svg class="ico"><use href="#i-ar"/></svg></span></div></a></li>
+      <li class="rv"><a href="#services"><svg class="si" viewBox="0 0 40 40"><path d="M5 28c6-14 11-14 15-6s9 8 15-10"/><circle cx="35" cy="12" r="3"/><path d="M5 34h30" stroke-dasharray="2 4"/></svg><div><h3>Digital Transformation</h3><p>Redesign journeys and workflows using data + automation to improve speed, adoption, and experience.</p><span class="lk">Explore <svg class="ico"><use href="#i-ar"/></svg></span></div></a></li>
+      <li class="rv"><a href="#services"><svg class="si" viewBox="0 0 40 40"><rect x="5" y="6" width="12" height="12" rx="2"/><rect x="23" y="6" width="12" height="12" rx="2"/><rect x="5" y="22" width="12" height="12" rx="2"/><path d="M29 23v10M24 28h10"/></svg><div><h3>Offshore Development Center (ODC)</h3><p>Dedicated delivery pods that extend your engineering capacity with clear ownership and rhythm.</p><span class="lk">Explore <svg class="ico"><use href="#i-ar"/></svg></span></div></a></li>
+      <li class="rv"><a href="#services"><svg class="si" viewBox="0 0 40 40"><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="5"/><path d="M20 3v5M20 32v5M3 20h5M32 20h5"/><circle class="dt" cx="20" cy="20" r="1.6"/></svg><div><h3>AI Center of Excellence (AI COE)</h3><p>Operating model, standards, governance, and enablement to scale AI across teams.</p><span class="lk">Explore <svg class="ico"><use href="#i-ar"/></svg></span></div></a></li>
+      <li class="rv"><a href="#services"><svg class="si" viewBox="0 0 40 40"><path d="M14 11l-9 9 9 9M26 11l9 9-9 9M23 8l-6 24"/></svg><div><h3>Software Engineering Services</h3><p>Secure, scalable products built with quality systems, observability, and long-term maintainability.</p><span class="lk">Explore <svg class="ico"><use href="#i-ar"/></svg></span></div></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ INDUSTRIES ============ -->
+<section class="ind sec" id="industries" aria-labelledby="ind-t">
+<style>
+.ind{padding-top:0}
+.indb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.indl{grid-column:1/7}
+.indm{grid-column:7/13;position:sticky;top:96px}
+.indl li{border-top:1px solid var(--line)}.indl li:last-child{border-bottom:1px solid var(--line)}
+.ii{display:grid;grid-template-columns:44px minmax(0,1fr) 28px;align-items:center;width:100%;min-height:58px;padding:14px 0;text-align:left}
+.ii .n{font:400 12px/16px var(--mono);color:var(--muted);transition:color .3s}
+.ii .nm{font:500 clamp(16px,1.3vw,18px)/1.35 var(--sans);color:rgba(15,15,31,.62);transition:color .3s}
+.ii .ch{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .4s var(--eo)}
+.ii:hover .nm{color:var(--ink)}
+li.on .ii .n{color:var(--brand)}li.on .ii .nm{color:var(--ink)}li.on .ii .ch{opacity:1;transform:none}
+.iw{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .55s var(--eo),opacity .5s}
+.iw>div{overflow:hidden}
+.iw p{padding:0 32px 18px 44px;max-width:36em;font-size:15px;line-height:24px;color:var(--slate)}
+li.on .iw{grid-template-rows:1fr;opacity:1}
+.ipg{height:2px;margin:0 0 -1px 44px;background:transparent;position:relative;overflow:hidden}
+.ipg i{position:absolute;inset:0;background:var(--brand);transform-origin:left;transform:scaleX(0)}
+li.on .ipg i{animation:grow var(--dur,3.6s) linear forwards}
+@keyframes grow{to{transform:scaleX(1)}}
+.indl .pz{margin-top:20px}
+.indm figure{position:relative;aspect-ratio:1;overflow:hidden;border-radius:14px;isolation:isolate}
+.indm .gr{opacity:0;transition:opacity .8s}.indm .gr.on{opacity:1}
+.indm .gr img{transform:scale(1.08);transition:transform 5s linear}.indm .gr.on img{transform:scale(1)}
+.indm figure::after{content:"";position:absolute;inset:auto 0 0;height:34%;z-index:3;background:linear-gradient(0deg,rgba(252,252,253,.55),rgba(252,252,253,0));pointer-events:none}
+.icap{position:absolute;left:16px;top:16px;z-index:4;display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:8px;background:rgba(252,252,253,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 11px/14px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.tag{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:8px;max-width:60%;padding:7px 10px;border-radius:6px;background:rgba(252,252,253,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:500 11px/14px var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:opacity .5s var(--eo),transform .6s var(--eo);transition-delay:var(--d,0s)}
+.tag::before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(64,62,142,.18)}
+.tag.on{opacity:1;transform:none}
+@media(max-width:1023px){.indl,.indm{grid-column:1/-1}.indm{position:relative;top:0;order:-1;margin-bottom:28px}.indm figure{aspect-ratio:16/10}}
+@media(max-width:767px){.tag{display:none}.iw p{padding-right:0}}
+</style>
+  <div class="wrap">
+    <div class="hrw">
+      <div><span class="eb rv">Industries</span><h2 class="h2" id="ind-t"><span class="ln"><span>AI transformation across industries</span></span><span class="ln sub"><span style="--d:.08s">built to survive the real world.</span></span></h2></div>
+      <a class="lk rv" href="#industries">All Industries <svg class="ico"><use href="#i-ar"/></svg></a>
+    </div>
+    <div class="indb" id="indb">
+      <div class="indl"><ol id="indl"></ol></div>
+      <div class="indm rv"><figure id="indf" aria-hidden="true"><div class="icap"><span id="icl">Healthcare &amp; Life Sciences</span></div></figure></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPROACH (BlurStage) ============ -->
+<section class="ap" id="approach" aria-labelledby="ap-t">
+<style>
+.ap{position:relative;margin-top:calc(var(--sec)*-.25)}
+.apbg{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.apbg .gr{inset:-1%;transform:scale(calc(1 + var(--t,0)*.16));transform-origin:50% 40%}
+.apbg .gr,.apfog{will-change:transform,opacity}
+.apveil{will-change:opacity}
+.apfog{position:absolute;inset:-1%;z-index:3;background:url(m/home-approach-blur.jpg) 50% 40%/cover;opacity:var(--t,0);transform:scale(calc(1 + var(--t,0)*.16));transform-origin:50% 40%}
+.apveil{position:absolute;inset:0;z-index:3;background:var(--paper);opacity:calc(.1 + var(--t,0)*.42)}
+.apbg::after{content:"";position:absolute;inset:auto 0 0;height:46%;z-index:4;background:linear-gradient(0deg,var(--paper),rgba(252,252,253,0))}
+.apbg::before{content:"";position:absolute;inset:0 0 auto;height:140px;z-index:4;background:linear-gradient(180deg,var(--paper),rgba(252,252,253,0))}
+.apfg{position:relative;z-index:1;margin-top:-100svh;padding-top:60svh;padding-bottom:22svh}
+.apfg header{text-align:center}
+.apfg .eb{color:var(--ink)}
+.apc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(40px,5vw,72px)}
+.apc li{min-height:236px;padding:24px;border-radius:16px;background:rgba(252,252,253,.95);box-shadow:0 28px 50px -30px rgba(49,49,104,.42);transition:transform .5s var(--eo),box-shadow .5s}
+.apc .tp{display:flex;justify-content:space-between;align-items:flex-start}
+.apc .n{margin-top:8px;font:500 12px/16px var(--mono);color:var(--brand)}
+.apc svg{width:52px;height:52px;fill:none;stroke:var(--brand);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.apc h3{margin-top:26px;font:400 22px/28px var(--serif);letter-spacing:-.01em}
+.apc p{margin-top:8px;font-size:14px;line-height:22px;color:var(--slate)}
+.a-lens{animation:lens 3.4s var(--eio) infinite alternate}@keyframes lens{from{transform:translateX(-4px)}to{transform:translateX(5px)}}
+.a-blink{animation:blink 1.7s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.a-draw{stroke-dasharray:1;stroke-dashoffset:0;animation:draw 1.8s var(--eio) 1 both}@keyframes draw{from{stroke-dashoffset:1}}
+.a-drop{animation:drop 2.6s var(--eo) infinite}@keyframes drop{0%{transform:translateY(-10px);opacity:0}25%,80%{transform:none;opacity:1}100%{opacity:0}}
+.a-bar{transform-box:fill-box;transform-origin:bottom;animation:bar 2.6s var(--eo) infinite}@keyframes bar{0%{transform:scaleY(.3)}40%,85%{transform:scaleY(1)}100%{transform:scaleY(.3)}}
+.apc [class^="a-"]{animation-iteration-count:2;animation-play-state:paused}.apc .a-draw{animation-iteration-count:1}
+.apc li.in [class^="a-"]{animation-play-state:running}
+@media(max-width:1023px){.apc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.apc{grid-template-columns:1fr}.apfg{padding-top:46svh}}
+</style>
+  <div class="apbg" id="apbg"><div class="gr"><img src="m/home-approach.jpg" alt=""><video muted loop playsinline preload="none" data-src="m/home-approach.mp4" aria-hidden="true"></video></div><div class="apfog"></div><div class="apveil"></div></div>
+  <div class="wrap apfg">
+    <header><span class="eb rv">Our Approach</span><h2 class="h2" id="ap-t"><span class="ln"><span>The NeuSix Execution System</span></span></h2></header>
+    <ol class="apc" data-stg>
+      <li class="rv"><div class="tp"><span class="n">01</span><svg viewBox="0 0 52 52"><path d="M6 46h40" stroke="#C4C5EA"/><g class="a-lens"><circle cx="24" cy="22" r="12"/><path d="M33 31l9 9"/><circle class="a-blink" cx="24" cy="22" r="3" fill="#403E8E" stroke="none"/></g></svg></div><h3>Discover</h3><p>Align on outcomes, map opportunities, understand constraints, define what “impact” means.</p></li>
+      <li class="rv"><div class="tp"><span class="n">02</span><svg viewBox="0 0 52 52"><path class="a-draw" pathLength="1" d="M6 40c8 0 10-12 18-10s10-14 20-20"/><circle cx="6" cy="40" r="3" fill="#FCFCFD"/><circle cx="24" cy="30" r="3" fill="#FCFCFD"/><path d="M44 10V2h8l-2.5 3 2.5 3h-8"/></svg></div><h3>Plan</h3><p>Roadmap, governance, success metrics, and a delivery plan that can run in the real world.</p></li>
+      <li class="rv"><div class="tp"><span class="n">03</span><svg viewBox="0 0 52 52"><rect x="10" y="34" width="14" height="11"/><rect x="28" y="34" width="14" height="11"/><rect x="19" y="21" width="14" height="11"/><g class="a-drop"><circle cx="26" cy="9" r="3" fill="#403E8E" stroke="none"/></g><path d="M6 48h40" stroke="#C4C5EA"/></svg></div><h3>Build</h3><p>Co-creation sprints with stakeholders integrated into workflows, not isolated demos.</p></li>
+      <li class="rv"><div class="tp"><span class="n">04</span><svg viewBox="0 0 52 52"><rect class="a-bar" x="9" y="32" width="8" height="14"/><rect class="a-bar" style="animation-delay:.15s" x="22" y="24" width="8" height="22"/><rect class="a-bar" style="animation-delay:.3s" x="35" y="14" width="8" height="32"/><path d="M6 22L24 12l18-8M36 3h6v6"/><path d="M4 48h44" stroke="#C4C5EA"/></svg></div><h3>Scale</h3><p>Monitoring, adoption, optimization, and expansion to adjacent use cases.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ TYPICAL OUTCOMES ============ -->
+<section class="oc sec" id="outcomes" aria-labelledby="oc-t">
+<style>
+.ocb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;align-items:start}
+.ocl .lead{margin-top:20px;max-width:24em}
+.ocl .btn{margin-top:28px}
+.ot{margin-top:48px;border-bottom:1px solid var(--line)}
+.otb{position:relative;display:block;width:100%;padding:18px 0 16px;border-top:1px solid var(--line);text-align:left;font:500 clamp(17px,1.4vw,20px)/1.35 var(--sans);color:var(--muted);transition:color .3s}
+.otb:hover,.otb[aria-selected=true]{color:var(--ink)}
+.opg{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--brand);transform-origin:left;transform:scaleX(0)}
+.otb[aria-selected=true] .opg{animation:grow var(--dur,4s) linear forwards}
+.ocl .pz{margin-top:20px}
+.op{display:flex;flex-direction:column;min-height:540px;padding:40px 46px;border-radius:14px;background:var(--paper2)}
+.op h3{margin-top:16px;font:400 clamp(22px,1.95vw,28px)/1.25 var(--serif);letter-spacing:-.01em}
+.onum{margin-top:6px;font:400 clamp(72px,8.4vw,120px)/1 var(--serif);letter-spacing:-.01em;font-variant-numeric:lining-nums proportional-nums}
+.op p{margin-top:16px;max-width:30em;font-size:15px;line-height:24px;color:var(--slate)}
+.scl{position:relative;height:40px;margin-top:32px;background:linear-gradient(var(--line2),var(--line2)) 0 20px/100% 1px no-repeat,repeating-linear-gradient(90deg,var(--line2) 0 1px,transparent 1px 5%) 0 17px/100% 7px no-repeat}
+.scl::before{content:"";position:absolute;inset:12px 0 auto;height:16px;background:repeating-linear-gradient(90deg,var(--l600) 0 1px,transparent 1px 25%);background-size:calc(100% + 1px) 100%;opacity:.7}
+.band{position:absolute;top:15px;height:11px;border-radius:2px;background:var(--navy);left:var(--a,20%);width:calc(var(--b,35%) - var(--a,20%));transition:left 1s var(--eo),width 1s var(--eo)}
+.band::after{content:"";position:absolute;right:-5px;top:.5px;width:10px;height:10px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 4px rgba(49,49,104,.16)}
+.sll{position:relative;height:14px;margin-top:8px;font:400 11px/14px var(--mono);color:var(--muted)}
+.sll span{position:absolute;transform:translateX(-50%)}
+.osrc{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:20px;border-top:1px solid var(--line);font:500 11px/14px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.osrc span{display:inline-flex;align-items:center;gap:8px}.osrc span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.osrc a{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:#fff;transition:border-color .25s}
+.osrc a:hover{border-color:var(--ink)}.osrc a:hover .ico{transform:translateX(3px)}
+.opin{margin-top:28px}
+@media(max-width:1023px){.ocb{grid-template-columns:1fr}.op{margin-top:40px;min-height:0;padding:28px}}
+/* Tablet: heading block on the left, Case Studies on the right, like the Our Impact header. */
+@media(min-width:768px) and (max-width:1023px){
+.ocl{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:end}
+.ocl>*{grid-column:1}
+.ocl>.btn{grid-column:2;grid-row:1/4;align-self:end;margin-top:0}
+.ocl>.ot{grid-column:1/-1}
+}
+</style>
+  <div class="wrap ocb">
+    <div class="ocl" id="ocl">
+      <span class="eb rv">Shipping Impact</span>
+      <h2 class="h2" id="oc-t"><span class="ln"><span>Typical outcomes</span></span></h2>
+      <p class="lead rv">Measured in cycle time, cost, and reliability, not in slides.</p>
+      <a class="btn btn-p rv" href="#impact">Case Studies <svg class="ico"><use href="#i-ar"/></svg></a>
+      <div class="ot rv" role="tablist" aria-label="Typical outcomes" id="ot">
+        <button class="otb" role="tab" aria-selected="true" aria-controls="op" id="ot0" type="button">Reduce cycle time by<i class="opg"></i></button>
+        <button class="otb" role="tab" aria-selected="false" aria-controls="op" id="ot1" type="button">Cut operation cost by<i class="opg"></i></button>
+        <button class="otb" role="tab" aria-selected="false" aria-controls="op" id="ot2" type="button">Improve reliability uptime by 95–99%<i class="opg"></i></button>
+      </div>
+    </div>
+    <div class="op cl" role="tabpanel" aria-live="off" aria-labelledby="ot0" id="op">
+      <div id="opin">
+        <span class="eb" id="ok">Cycle time</span>
+        <h3 id="oh">Reduce cycle time by</h3>
+        <div class="onum" id="on">20–35%</div>
+        <p id="opx">through our existing workflow optimization and intelligent workflow automation with absolute decision support.</p>
+      </div>
+      <div class="opin"><div class="scl" id="scl"><i class="band" id="band"></i></div><div class="sll"><span style="left:0;transform:none">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%;transform:translateX(-100%)">100%</span></div></div>
+      <div class="osrc"><span>AI Transformation</span><a href="#services" aria-label="AI Transformation: learn more"><svg class="ico"><use href="#i-ar"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IMPACT ============ -->
+<section class="imp sec" id="impact" aria-labelledby="imp-t">
+<style>
+.imp{padding-top:0}
+.csg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:start}
+.cs{display:flex;flex-direction:column;min-height:364px;padding:24px;border:1px solid var(--line2);border-radius:14px;background:var(--paper);transition:border-color .3s,box-shadow .3s}
+.cs:hover{border-color:var(--navy);box-shadow:0 22px 44px -26px rgba(49,49,104,.4)}
+.cs .in2{font:500 11px/14px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.cs h3{min-height:72px;margin-top:12px;font:500 16px/24px var(--sans)}
+.cs .m{margin-top:auto;padding-top:28px;font:400 clamp(40px,3.4vw,48px)/1 var(--serif);letter-spacing:-.01em;font-variant-numeric:lining-nums proportional-nums}
+.cs .ml{min-height:44px;margin-top:10px;font-size:14px;line-height:22px;color:var(--slate)}
+.cs .ft2{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font:500 11px/14px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.cs:hover .ft2 .ico{transform:translate(3px,-3px)}
+@media(max-width:1199px){.csg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:16px;margin-inline:calc(var(--gut)*-1);padding:4px var(--gut) 12px;scroll-padding-inline:var(--gut)}.csg::-webkit-scrollbar{display:none}.cs{flex:0 0 min(78vw,320px);scroll-snap-align:start}}
+</style>
+  <div class="wrap">
+    <div class="hrw">
+      <div><span class="eb rv">Our Impact</span><h2 class="h2" id="imp-t"><span class="ln"><span>Shipped across <span data-count="10" style="display:inline">10</span> industries</span></span><span class="ln sub"><span style="--d:.08s">from pilots to production</span></span></h2></div>
+      <a class="lk rv" href="#impact">All Case Studies <svg class="ico"><use href="#i-ar"/></svg></a>
+    </div>
+    <div class="csg" id="csg">
+      <a class="cs rv" href="#impact"><span class="in2">Healthcare &amp; Life Sciences</span><h3>AI-Powered Patient Growth &amp; Lifetime Intelligence</h3><span class="m" data-count="4.5%">4.5%</span><span class="ml">ROAS achieved</span><span class="ft2">Case Study <svg class="ico"><use href="#i-ur"/></svg></span></a>
+      <a class="cs rv" href="#impact" style="--d:.08s"><span class="in2">Audit</span><h3>Enterprise LLM Layer for Legal Research &amp; Discovery</h3><span class="m" data-count="87%">87%</span><span class="ml">productivity improvement</span><span class="ft2">Case Study <svg class="ico"><use href="#i-ur"/></svg></span></a>
+      <a class="cs rv" href="#impact" style="--d:.16s"><span class="in2">Airlines / Aviation</span><h3>Digital Passenger Experience Transformation (Biometrics + Digital Twin + Predictive AI)</h3><span class="m" data-count="35–40%">35–40%</span><span class="ml">reduction in processing time (biometric flow)</span><span class="ft2">Case Study <svg class="ico"><use href="#i-ur"/></svg></span></a>
+      <a class="cs rv" href="#impact" style="--d:.24s"><span class="in2">Retail &amp; Consumer (Travel Retail)</span><h3>AI‑Powered Travel Retail Transformation (Personalization + CV + Inventory Intelligence)</h3><span class="m" data-count="85–96%">85–96%</span><span class="ml">personalized recommendation match (model scoring)</span><span class="ft2">Case Study <svg class="ico"><use href="#i-ur"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY NEUSIX ============ -->
+<section class="why sec" id="why" aria-labelledby="why-t">
+<style>
+/* Why NeuSix from the partner build: statement left, three cards right, the N arch drawn behind. */
+.why{position:relative;overflow:hidden;background:var(--paper2)}
+.whyb{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:40px;align-items:start}
+.stmt{margin-top:24px;max-width:15em;font:400 clamp(22px,2vw,28px)/1.3 var(--serif);letter-spacing:-.01em}
+.stmt em{font-style:italic;color:var(--slate)}
+.arch{position:absolute;right:-3%;top:8%;height:135%;width:auto;pointer-events:none}
+.arch use,.carch use,.farc use{fill:none;stroke-linecap:round}
+.arch use{stroke:var(--brand);stroke-opacity:.1;stroke-width:22}
+.js .arch use,.js .carch use,.js .farc use{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s var(--eio) .2s}
+.js .in.arch use,.js .in.carch use,.js .in.farc use{stroke-dashoffset:0}
+.wcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wc{display:flex;flex-direction:column;padding:28px;background:var(--paper);border:1px solid var(--line);border-radius:16px;transition:transform .5s var(--eo),box-shadow .5s var(--eo)}
+.wc:hover{transform:translateY(-4px);box-shadow:0 24px 50px -30px rgba(49,49,104,.45)}
+.wc .n{display:flex;align-items:center;gap:12px;font:500 12px/16px var(--mono);letter-spacing:.08em;color:var(--brand)}
+.wc .n::before{content:"";width:24px;height:1px;background:var(--brand)}
+.wc h3{margin-top:40px;font:400 clamp(20px,1.7vw,24px)/1.25 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.wc p{margin-top:12px;font-size:14px;line-height:22px;color:var(--slate)}
+/* tablets: heading row on top, cards below; narrow tablets: one card per row, title beside text; phones: stacked */
+@media(max-width:1359px){.whyb{grid-template-columns:1fr;gap:48px}.arch{display:none}}
+@media(min-width:768px) and (max-width:1359px){.whyh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"eb st" "h2 st";column-gap:24px;align-items:end}.whyh .eb{grid-area:eb}.whyh .h2{grid-area:h2}.whyh .stmt{grid-area:st;margin-top:0;justify-self:end}}
+@media(min-width:600px) and (max-width:899px){.wcs{grid-template-columns:1fr}.wc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:32px}.wc .n{grid-column:1/-1}.wc h3,.wc p{margin-top:20px}.wc p{font-size:15px;line-height:24px}}
+@media(max-width:599px){.wcs{grid-template-columns:1fr}.wc{padding:24px}.wc h3{margin-top:24px}}
+@media(prefers-reduced-motion:reduce){.wc:hover{transform:none}}
+</style>
+  <svg class="arch" data-io viewBox="0 0 495 529" aria-hidden="true"><use href="#arch"/></svg>
+  <div class="wrap whyb">
+    <div class="whyh"><span class="eb rv">Our Difference</span><h2 class="h2" id="why-t"><span class="ln"><span>Why NeuSix</span></span></h2><p class="stmt rv"><em>We optimize for:</em> Impact, Value, Transparency, and ROI.</p></div>
+    <ol class="wcs" data-stg>
+      <li class="wc rv"><span class="n">01</span><h3>We co-create. We embed. We enable.</h3><p>We work inside real constraints (people, processes, systems), so transformation sticks.</p></li>
+      <li class="wc rv"><span class="n">02</span><h3>Built for leaders who want transformation, not tools.</h3><p>Enterprise-grade engineering with governance, reliability, and adoption designed in.</p></li>
+      <li class="wc rv"><span class="n">03</span><h3>Decisions, not just dashboards.</h3><p>We build intelligence that improves action, cycle time, cost, and quality, not just reporting.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq sec" id="faq" aria-labelledby="faq-t">
+<style>
+.faqb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.faqh{grid-column:1/5;position:sticky;top:104px}
+.faqh .lk{margin-top:24px}
+.acc{grid-column:6/13;border-bottom:1px solid var(--line)}
+.qa{border-top:1px solid var(--line)}
+.qa button{display:flex;justify-content:space-between;gap:24px;width:100%;padding:24px 0;text-align:left;font:500 clamp(16px,1.3vw,18px)/1.45 var(--sans);transition:color .25s}
+.qa button:hover{color:var(--brand)}
+.pl{position:relative;width:20px;height:20px;margin-top:2px;flex:none;color:var(--brand)}
+.pl::before,.pl::after{content:"";position:absolute;left:50%;top:50%;background:currentColor;transform:translate(-50%,-50%)}
+.pl::before{width:14px;height:1.5px}.pl::after{width:1.5px;height:14px;transition:transform .35s var(--eo),opacity .35s}
+.qa.op2 .pl::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
+.ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--eo)}
+.ans>div{overflow:hidden}
+.ans p{max-width:62ch;padding:0 44px 26px 0;font-size:15px;line-height:24px;color:var(--slate);opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .5s var(--eo)}
+.qa:not(.op2) .ans>div{visibility:hidden;transition:visibility 0s .55s}
+.qa.op2 .ans{grid-template-rows:1fr}.qa.op2 .ans p{opacity:1;transform:none;transition-delay:.08s}
+@media(max-width:1023px){.faqh,.acc{grid-column:1/-1}.faqh{position:static;margin-bottom:32px}}
+</style>
+  <div class="wrap faqb">
+    <div class="faqh"><span class="eb rv">FAQ</span><h2 class="h2" id="faq-t"><span class="ln"><span>Frequently asked</span></span><span class="ln"><span style="--d:.08s">questions</span></span></h2><a class="lk rv" href="#cta">Still have questions? Contact us <svg class="ico"><use href="#i-ar"/></svg></a></div>
+    <div class="acc rv" id="acc">
+      <div class="qa op2"><button type="button" aria-expanded="true">How does an engagement with NeuSix start?<i class="pl"></i></button><div class="ans"><div><p>With a free 30-minute call. We’ll understand your goals and constraints, share a practical path to measurable impact, and outline next steps, with no obligations. From there, work follows the NeuSix Execution System: Discover, Plan, Build and Scale.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Which engagement models do you offer?<i class="pl"></i></button><div class="ans"><div><p>Build &amp; Transfer (B&amp;T), Build-Operate-Transfer (BOT), Build-Operate-Maintain (BOM). The right model depends on your internal capability maturity, timeline urgency, and governance needs.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Which industries do you work with?<i class="pl"></i></button><div class="ans"><div><p>Healthcare &amp; Life Sciences, Retail &amp; Consumer, BFSI, Manufacturing &amp; Industrial, Aviation, Travel &amp; Logistics, Real Estate &amp; Construction, Professional Services, Energy &amp; Utilities, Public Sector &amp; Smart Infrastructure.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">How do you make sure AI reaches production, not just a pilot?<i class="pl"></i></button><div class="ans"><div><p>We work inside real constraints (people, processes, systems), so transformation sticks. Enterprise-grade engineering with governance, reliability, and adoption designed in, and co-creation sprints integrated into workflows, not isolated demos.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">How do you measure success?<i class="pl"></i></button><div class="ans"><div><p>We measure success by the tangible business outcomes we create, not by the volume of code we write. In Discover we agree what “impact” means, and we track it through monitoring, adoption and optimization as the solution scales.</p></div></div></div>
+      <div class="qa"><button type="button" aria-expanded="false">Where is your team based?<i class="pl"></i></button><div class="ans"><div><p>India is the core location for our delivery hubs. USA, UAE, UK, and ANZ are client proximity locations, and follow-the-sun 24/7 delivery is our support model.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="cta" aria-labelledby="cta-t">
+<style>
+.cta{padding-block:58px}
+.ctap{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:clamp(480px,44vw,640px);padding:clamp(28px,4.4vw,64px);border-radius:28px}
+.ctap .gr{inset:-80px 0;z-index:-3;will-change:transform}
+.ctav{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(252,252,253,.93),rgba(252,252,253,.72) 40%,rgba(252,252,253,0) 70%)}
+.carch{position:absolute;right:7%;bottom:-200px;z-index:-2;width:clamp(220px,26vw,380px);pointer-events:none}
+.carch use{stroke:var(--paper);stroke-opacity:.55;stroke-width:44}
+.ctac{max-width:640px}
+.ctac h2{font:400 clamp(34px,4.45vw,64px)/1.06 var(--serif);letter-spacing:-.01em}
+.ctac p{max-width:520px;margin-top:22px;color:var(--slate)}
+.ctac .btn{margin-top:32px}
+.ctac .note{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:14px;color:var(--slate)}
+.ctac .note::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:var(--signal);box-shadow:0 0 0 0 rgba(239,112,61,.45)}
+.ctac .note.in::before{animation:live 1.6s var(--eo) .6s 2}
+@keyframes live{70%{box-shadow:0 0 0 10px rgba(239,112,61,0)}100%{box-shadow:0 0 0 0 rgba(239,112,61,0)}}
+@media(max-width:767px){.ctap{border-radius:20px;min-height:540px}.ctav{background:linear-gradient(0deg,rgba(252,252,253,.96),rgba(252,252,253,.8) 62%,rgba(252,252,253,.3))}.carch{right:-20px}}
+</style>
+  <div class="wrap">
+    <div class="ctap cl" id="ctap">
+      <div class="gr" id="ctag"><img src="m/consult.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="m/consult.mp4" aria-hidden="true"></video></div>
+      <svg class="carch" data-io viewBox="0 0 495 529" aria-hidden="true"><use href="#arch"/></svg>
+      <div class="ctav"></div>
+      <div class="ctac">
+        <h2 id="cta-t"><span class="ln"><span>Let’s talk about what</span></span><span class="ln"><span style="--d:.08s">you’re building</span></span></h2>
+        <p class="rv" style="--d:.2s">In a 30-minute call, we’ll understand your goals and constraints, share a practical path to measurable impact, and outline next steps, with no obligations.</p>
+        <a class="btn btn-p rv" style="--d:.3s" href="#cta">Connect with us <svg class="ico"><use href="#i-ar"/></svg></a>
+        <p class="note rv" style="--d:.4s">Fast, practical, and tailored. We'll keep it grounded in your reality.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESOURCES ============ -->
+<section class="res sec" id="resources" aria-labelledby="res-t">
+<style>
+.res{padding-top:clamp(64px,6vw,96px)}
+.rsg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.post{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--paper);transition:border-color .3s,box-shadow .3s}
+.post:hover{border-color:rgba(49,49,104,.4);box-shadow:0 22px 44px -30px rgba(49,49,104,.45)}
+.post .ph2{position:relative;aspect-ratio:16/10;overflow:hidden}
+.post .gr img{transition:transform .8s var(--eo)}.post:hover .gr img{transform:scale(1.04)}
+.post .bd{display:flex;flex-direction:column;flex:1;padding:20px 20px 18px}
+.tg{display:inline-flex;align-items:center;gap:8px;font:500 11px/14px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.tg::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.js .post.rv{transform:none}.js .post .ph2{clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--eo) var(--d,0s)}.js .post.in .ph2{clip-path:inset(0)}
+.post h3{margin-top:14px;font:500 18px/1.4 var(--sans);letter-spacing:-.005em;transition:color .3s}
+.post:hover h3{color:var(--brand)}
+.mt{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:24px;font-size:13px;color:var(--slate)}
+.mt i{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:var(--l50);color:var(--ink);transition:background .3s}
+.post:hover .mt i{background:var(--l100)}.post:hover .mt .ico{transform:translateX(3px)}
+.wpg{margin-top:16px}
+.wp{display:flex;justify-content:space-between;gap:16px;padding:20px;border-radius:14px;background:var(--l50);transition:background .3s}
+.wp:hover{background:var(--l100)}
+.wp span{display:block;font:500 11px/14px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+.wp b{display:block;margin-top:10px;font:500 15px/1.45 var(--sans);transition:color .3s}
+.wp:hover b{color:var(--brand)}.wp:hover .ico{transform:translate(2px,-2px)}
+@media(max-width:1023px){.post h3{font-size:16px}}
+@media(max-width:767px){.rsg{grid-template-columns:1fr}}
+</style>
+  <div class="wrap">
+    <div class="hrw">
+      <div><span class="eb rv">Resources</span><h2 class="h2" id="res-t"><span class="ln"><span>Resources &amp; Content</span></span></h2></div>
+      <a class="lk rv" href="#resources">All Blogs <svg class="ico"><use href="#i-ar"/></svg></a>
+    </div>
+    <div class="rsg" data-stg>
+      <a class="post rv" href="#resources"><div class="ph2"><div class="gr"><img src="m/svc-offshore-development-center.jpg" alt="" loading="lazy"></div></div><div class="bd"><span class="tg">ODC / Engineering</span><h3>The ODC Model, Reimagined: Why Delivery Pods Beat Staff Augmentation</h3><div class="mt"><span>November 20, 2026 / 5 min read</span><i><svg class="ico"><use href="#i-ar"/></svg></i></div></div></a>
+      <a class="post rv" href="#resources"><div class="ph2"><div class="gr"><img src="m/industries-hero.jpg" alt="" loading="lazy"></div></div><div class="bd"><span class="tg">Market POV</span><h3>What US Enterprises Should Look for in an AI Transformation Partner</h3><div class="mt"><span>November 20, 2026 / 5 min read</span><i><svg class="ico"><use href="#i-ar"/></svg></i></div></div></a>
+      <a class="post rv" href="#resources"><div class="ph2"><div class="gr"><img src="m/services-stages.jpg" alt="" loading="lazy"></div></div><div class="bd"><span class="tg">AI Governance</span><h3>Responsible AI Is Not Optional: Governance for Production Systems</h3><div class="mt"><span>November 20, 2026 / 5 min read</span><i><svg class="ico"><use href="#i-ar"/></svg></i></div></div></a>
+    </div>
+    <div class="rsg wpg" data-stg>
+      <a class="wp rv" href="https://docs.google.com/document/d/13ZmCqGb4dt9dzngKRrzcfs_AwqDqoQCo/edit" target="_blank" rel="noopener"><div><span>White paper</span><b>The Enterprise AI Transformation Playbook</b></div><svg class="ico"><use href="#i-ur"/></svg><em class="sr">(opens in a new tab)</em></a>
+      <a class="wp rv" href="https://docs.google.com/document/d/1vr78D4LjaWU0jivSEeU7t1WV1aZUmxrc/edit" target="_blank" rel="noopener"><div><span>White paper</span><b>Building an AI Center of Excellence From Charter to Scale</b></div><svg class="ico"><use href="#i-ur"/></svg><em class="sr">(opens in a new tab)</em></a>
+      <a class="wp rv" href="https://docs.google.com/document/d/12k34hdQ6LclZ7tgF3jkk1TGoKGOU2VZL/edit" target="_blank" rel="noopener"><div><span>White paper</span><b>Modernization Without Disruption</b></div><svg class="ico"><use href="#i-ur"/></svg><em class="sr">(opens in a new tab)</em></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="ft">
+<style>
+.ft{position:relative;overflow:hidden;isolation:isolate;margin-top:clamp(40px,4vw,64px);padding-top:90px;border-top:1px solid var(--line)}
+.ftg{display:grid;grid-template-columns:410px minmax(0,1fr);column-gap:24px}
+.ftb img{width:clamp(150px,13.6vw,196px);height:auto}
+.ftb p{max-width:310px;margin-top:24px;font-size:15px;line-height:24px;color:var(--slate)}
+.ftb .btn{margin-top:32px}
+.ftc{display:grid;grid-template-columns:302px 302px minmax(0,1fr);column-gap:24px}
+.ftc h2{margin-bottom:22px;font:500 12px/16px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+.ftc li+li{margin-top:12px}
+.ftc a{font-size:15px;line-height:20px;transition:color .25s}.ftc a:hover{color:var(--brand)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 24px;margin-top:77px;padding:24px 0 32px;border-top:1px solid var(--line)}
+.lg{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px;line-height:20px;color:var(--slate)}
+.lg a:hover{color:var(--ink)}
+.soc{display:flex;gap:8px}
+.soc a{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--navy);color:#fff;transition:background .25s,transform .4s var(--eo)}
+.soc a:hover{background:var(--brand);transform:translateY(-2px)}
+.soc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.farc{position:absolute;right:-150px;top:70px;z-index:-1;width:617px;pointer-events:none}
+.farc use{stroke:#EEEEF4;stroke-width:52}
+@media(max-width:1199px){.ftg{grid-template-columns:1fr}.ftc{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px}.farc{display:none}.ft{padding-top:56px}}
+@media(max-width:1023px){.lg>span{flex-basis:100%}}
+@media(max-width:600px){.ftc{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}}
+</style>
+  <svg class="farc" data-io viewBox="0 0 495 529" aria-hidden="true"><use href="#arch"/></svg>
+  <div class="wrap">
+    <div class="ftg">
+      <div class="ftb rv"><a href="#top" aria-label="NeuSix home"><img src="l/logo-footer.svg" alt="NeuSix" width="173" height="30"></a><p>Transforming enterprises with deep tech AI solutions and intelligent automation.</p><a class="btn btn-p" href="#cta">Connect with us <svg class="ico"><use href="#i-ar"/></svg></a></div>
+      <div class="ftc" data-stg>
+        <nav class="rv" aria-labelledby="ft-s"><h2 id="ft-s">Services</h2><ul><li><a href="#services">All Services</a></li><li><a href="#services">AI Transformation</a></li><li><a href="#services">Modernization</a></li><li><a href="#services">Digital Transformation</a></li><li><a href="#services">Software Engineering</a></li><li><a href="#services">AI COE</a></li><li><a href="#services">ODC Services</a></li></ul></nav>
+        <nav class="rv" aria-labelledby="ft-w"><h2 id="ft-w">Our Work</h2><ul><li><a href="#industries">Industries</a></li><li><a href="#impact">Case Studies</a></li></ul></nav>
+        <nav class="rv" aria-labelledby="ft-c"><h2 id="ft-c">Company</h2><ul><li><a href="#resources">Blogs</a></li><li><a href="#resources">White Papers</a></li><li><a href="#why">About Us</a></li><li><a href="#cta">Contact</a></li></ul></nav>
+      </div>
+    </div>
+    <div class="legal">
+      <div class="lg"><span>© 2026 NeuSix Technology Services Private Limited. All rights reserved.</span><a href="#top">Privacy Policy</a><a href="#top">Terms of Service</a><a href="#top">Cookie Policy</a></div>
+      <div class="soc">
+        <a href="https://www.linkedin.com/company/neusix/" aria-label="LinkedIn"><svg viewBox="0 0 20 20"><rect x="2.5" y="2.5" width="15" height="15" rx="3"/><path d="M6.5 9v5M6.5 6.2v.1M9.5 14v-5M9.5 11.2a2 2 0 0 1 4 0V14"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=61589978183199" aria-label="Facebook"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M11 17.4V9.5a2 2 0 0 1 2-2h1M8.5 11H13"/></svg></a>
+        <a href="https://www.instagram.com/neusix.24/" aria-label="Instagram"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="4"/><circle cx="10" cy="10" r="3.2"/><path d="M14 6v.1"/></svg></a>
+        <a href="https://www.youtube.com/@neusix-h8g" aria-label="YouTube"><svg viewBox="0 0 20 20"><rect x="2" y="4.5" width="16" height="11" rx="3"/><path d="M8.5 7.7v4.6l3.9-2.3z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="lenis.min.js"></script>
+<script src="drawings.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

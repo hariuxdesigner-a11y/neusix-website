@@ -48,3 +48,6 @@ next-env.d.ts
 
 # Netlify local state
 .netlify
+
+# design prototypes are copied here on preview builds only
+/public/prototypes/

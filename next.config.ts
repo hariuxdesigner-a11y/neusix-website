@@ -33,6 +33,8 @@ const nextConfig: NextConfig = {
       { source: "/blog-tags", destination: "/blog", permanent: true },
       { source: "/blogs", destination: "/blog", permanent: true },
       { source: "/white-paper", destination: "/white-papers", permanent: true },
+      // design prototypes (preview builds only, see scripts/copy-prototypes.mjs)
+      { source: "/prototypes/:name", destination: "/prototypes/:name/index.html", permanent: false },
     ];
   },
   async headers() {
