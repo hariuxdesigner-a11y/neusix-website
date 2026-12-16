@@ -18,8 +18,21 @@ import { AnimIcon, SERVICE_ICON } from "@/components/icons/AnimIcon";
 
 const Arrow = LinkArrow;
 
-/** "Our Services": image-led cards (Abridge workflow cards), still frame from each service's own hero clip. */
-export function ServiceShowcase({ title = "Our Services", eyebrow = "Services" }: { title?: string; eyebrow?: string }) {
+/**
+ * "Our Services".
+ * - layout "list" (home): a calm two-column list, a line icon beside each service with its title,
+ *   one line of text and "Explore", separated by hairlines that draw in (team prototype, Dec 2026).
+ * - layout "cards": image-led cards with each service's own clip (services overview page).
+ */
+export function ServiceShowcase({
+  title = "Our Services",
+  eyebrow = "Services",
+  layout = "cards",
+}: {
+  title?: string;
+  eyebrow?: string;
+  layout?: "list" | "cards";
+}) {
   const cards = SERVICE_CARD_ORDER.map((slug) => SERVICES.find((s) => s.slug === slug)!);
   return (
     <section aria-labelledby="services-title" className="section-y">
@@ -30,26 +43,45 @@ export function ServiceShowcase({ title = "Our Services", eyebrow = "Services" }
             All Services <Arrow />
           </Link>
         </div>
-        <ul className="stagger mt-[clamp(32px,4vw,56px)] grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {cards.map((s, i) => (
-            <li key={s.slug}>
-              <Link href={s.href} className="group block">
-                <div className="relative">
-                  <MediaPoster id={serviceClip(s.slug)} className="aspect-[4/3] rounded-[clamp(14px,1.6vw,22px)]" />
-                  <span aria-hidden className="absolute left-4 top-4 h-1 w-10 rounded-full" style={{ background: ACCENT_HEX[s.accent] }} />
-                  <span className="absolute bottom-4 right-4 flex size-14 items-center justify-center z-[3] rounded-2xl bg-paper/80 text-brand ring-1 ring-ink/10 backdrop-blur-md">
-                    <AnimIcon name={SERVICE_ICON[s.slug]} className="size-9" />
+        {layout === "list" ? (
+          <ul className="svc-list stagger mt-[clamp(40px,4.5vw,64px)] grid gap-x-[clamp(48px,6.7vw,96px)] border-b border-ink/10 md:grid-cols-2">
+            {cards.map((s) => (
+              <li key={s.slug}>
+                <Link href={s.href} className="group grid grid-cols-[40px_minmax(0,1fr)] gap-x-6 pb-8 pt-7">
+                  <AnimIcon name={SERVICE_ICON[s.slug]} className="size-10 text-navy transition-colors group-hover:text-brand" />
+                  <div>
+                    <h3 className="font-serif text-[clamp(20px,1.7vw,24px)] leading-[1.25] tracking-[-0.01em] text-ink transition-colors group-hover:text-brand">{s.name}</h3>
+                    <span className="mt-2 block max-w-[30em] text-sm leading-[22px] text-slate">{s.cardText}</span>
+                    <span className="mt-3.5 inline-flex items-center gap-1.5 text-sm font-medium text-navy">
+                      Explore <Arrow />
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <ul className="stagger mt-[clamp(32px,4vw,56px)] grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {cards.map((s) => (
+              <li key={s.slug}>
+                <Link href={s.href} className="group block">
+                  <div className="relative">
+                    <MediaPoster id={serviceClip(s.slug)} className="aspect-[4/3] rounded-[clamp(14px,1.6vw,22px)]" />
+                    <span aria-hidden className="absolute left-4 top-4 h-1 w-10 rounded-full" style={{ background: ACCENT_HEX[s.accent] }} />
+                    <span className="absolute bottom-4 right-4 flex size-14 items-center justify-center z-[3] rounded-2xl bg-paper/80 text-brand ring-1 ring-ink/10 backdrop-blur-md">
+                      <AnimIcon name={SERVICE_ICON[s.slug]} className="size-9" />
+                    </span>
+                  </div>
+                  <h3 className="t-h4 mt-5 transition-colors group-hover:text-brand">{s.name}</h3>
+                  <p className="mt-2 max-w-[38ch] text-sm leading-relaxed text-slate">{s.cardText}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-navy">
+                    Explore <Arrow />
                   </span>
-                </div>
-                <h3 className="t-h4 mt-5 transition-colors group-hover:text-brand">{s.name}</h3>
-                <p className="mt-2 max-w-[38ch] text-sm leading-relaxed text-slate">{s.cardText}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-navy">
-                  Explore <Arrow />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );

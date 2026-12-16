@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { ProofStrip } from "@/components/cinematic/ProofStrip";
 import { StatementBand, VideoCtaCard, SectionHead } from "@/components/cinematic/Bands";
 import { CompetencyShowcase, type Competency } from "@/components/cinematic/CompetencyShowcase";
-import { ApproachBand, OutcomeShowcase, ResourcesTeaser, ServiceShowcase, WhyBand } from "@/components/cinematic/HomeBlocks";
-import { HOME_OUTCOMES } from "@/content/services";
+import { ApproachBand, ResourcesTeaser, ServiceShowcase, WhyBand } from "@/components/cinematic/HomeBlocks";
+import { HomeOutcomes, type HomeOutcome } from "@/components/cinematic/HomeOutcomes";
 import { SITE } from "@/content/site";
 import { FAQS } from "@/content/extras";
 import { ClientMarquee, FaqSection, ImpactCases, IndustriesStrip } from "@/components/cinematic/Extras";
@@ -15,6 +15,13 @@ import type { MediaId } from "@/content/media";
 export const metadata: Metadata = pageMetadata("/");
 
 /** Home banner only: the capability lines the banner cycles through, each with its own footage. */
+/** "Typical outcomes": the ranges are the figures from NeuSix's AI Transformation outcome dials. */
+const HOME_OUTCOME_FIGURES: HomeOutcome[] = [
+  { kicker: "Cycle time", title: "Reduce cycle time by", value: "20–35%", from: 20, to: 35, text: "through our existing workflow optimization and intelligent workflow automation with absolute decision support." },
+  { kicker: "Operation cost", title: "Cut operation cost by", value: "10–25%", from: 10, to: 25, text: "using our predictive and operations intelligence." },
+  { kicker: "Reliability uptime", title: "Improve reliability uptime by", tab: "Improve reliability uptime by 95–99%", value: "95–99%", from: 95, to: 99, text: "with modernization, observability, and resilience patterns." },
+];
+
 const COMPETENCIES: Competency[] = [
   {
     label: "Enterprise Automation",
@@ -149,10 +156,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      <ServiceShowcase />
+      <ServiceShowcase layout="list" />
       <IndustriesStrip />
       <ApproachBand />
-      <OutcomeShowcase items={HOME_OUTCOMES} />
+      <section aria-labelledby="outcomes-title" className="section-y">
+        <div className="container-x">
+          <HomeOutcomes items={HOME_OUTCOME_FIGURES} />
+        </div>
+      </section>
       <ImpactCases />
       <WhyBand />
       <FaqSection items={FAQS} />
