@@ -1,0 +1,31 @@
+# Mirrors this repository's main branch to NeuSix's GitLab
+# (https://gitlab.neusix.ai/neusix_website/neusix_website) after every push to main.
+#
+# Setup (once): in GitHub, Settings → Secrets and variables → Actions → New repository secret,
+# name GITLAB_TOKEN, value = a GitLab access token with the write_repository scope from a user
+# allowed to push to main on that project. Until the secret exists this job skips itself.
+# It never force-pushes: if GitLab's main has commits that are not here, the job stops with an error
+# instead of overwriting them.
+name: Sync to GitLab
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push main to GitLab
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+        run: |
+          if [ -z "$GITLAB_TOKEN" ]; then
+            echo "GITLAB_TOKEN secret is not set yet; skipping the GitLab sync."
+            exit 0
+          fi
+          git push "https://oauth2:${GITLAB_TOKEN}@gitlab.neusix.ai/neusix_website/neusix_website.git" HEAD:refs/heads/main
