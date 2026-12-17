@@ -6,10 +6,13 @@ export const ABOUT_INTRO = [
   "Our approach is grounded in a simple belief: AI should create relevance not just competence. Every engagement we undertake is designed to ship impact, ship value, ship transparency, and ship ROI.",
 ];
 
+/* About page "NeuSix Scoreboard". Kept in line with the home page figures (Dec 2026):
+   160+ years of combined applied research experience, 98% client satisfaction, 6 PhDs, a team of 70+. */
 export const ABOUT_STATS = [
-  { value: "10+", label: "Enterprise Engagements Delivered" },
+  { value: "160+", label: "Years of Combined Applied Research Experience" },
   { value: "98%", label: "Client Satisfaction Score" },
-  { value: "15+", label: "Years of Applied AI & Engineering Experience" },
+  { value: "70+", label: "Squad Size: Engineers, Researchers & Specialists" },
+  { value: "6", label: "PhDs on Our Team" },
   { value: "6", label: "Core Service Lines Across AI, Digital & Engineering" },
 ];
 
@@ -26,10 +29,10 @@ export const MISSION =
   "We harness AI, modern technology, and deep insights to craft intelligent, scalable solutions that create measurable impact, drive enterprise transformation, and foster sustainable growth globally.";
 
 export const SCOREBOARD = [
-  { value: "10+", label: "Engagements" },
+  { value: "160+", label: "Years Exp." },
   { value: "98%", label: "Satisfaction" },
-  { value: "15+", label: "Years Exp." },
-  { value: "17", label: "Squad size" },
+  { value: "70+", label: "Squad size" },
+  { value: "6", label: "PhDs" },
 ];
 
 export const AWARDS = [

@@ -10,7 +10,7 @@ import { LineIcon } from "@/components/motion/LineIcon";
 import { Button } from "@/components/ui/Button";
 import { ArrowChip } from "@/components/ui/Icon";
 import Link from "next/link";
-import { ABOUT_INTRO, ABOUT_STATS, AWARDS, DNA, LEADERSHIP, MISSION, PRESENCE, SCOREBOARD, SPECIALISTS, VISION } from "@/content/about";
+import { ABOUT_INTRO, ABOUT_STATS, AWARDS, DNA, LEADERSHIP, MISSION, PRESENCE, SPECIALISTS, VISION } from "@/content/about";
 import { Breadcrumbs, JsonLd, pageMetadata } from "@/lib/seo";
 import { SHOW_LEADERSHIP, SITE_URL } from "@/content/site";
 import { NArch } from "@/components/brand/NArch";
@@ -19,7 +19,7 @@ import { NArch } from "@/components/brand/NArch";
 export const metadata: Metadata = pageMetadata("/about");
 
 export default function AboutPage() {
-  const stats = [...ABOUT_STATS, ...SCOREBOARD.filter((s) => !ABOUT_STATS.some((a) => a.value === s.value)).map((s) => ({ value: s.value, label: s.label === "Squad size" ? "Squad Size" : s.label }))];
+  const stats = ABOUT_STATS;
   const dot = ["bg-orange", "bg-brand", "bg-green"];
   return (
     <>
